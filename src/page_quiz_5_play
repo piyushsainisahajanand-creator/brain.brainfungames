@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+<script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5KJZVDBV');
+</script>
+<!-- End Google Tag Manager -->    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Can You Crack These Everyday Illusions? | brainfungames</title>
+    <meta name="description" content="Play this brainfungames quiz and answer fast to build your score.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://1009.brainquiz.brainfungames.com/quiz/5/play">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="brainfungames">
+    <meta property="og:title" content="Can You Crack These Everyday Illusions? | brainfungames">
+    <meta property="og:description" content="Play this brainfungames quiz and answer fast to build your score.">
+    <meta property="og:url" content="https://1009.brainquiz.brainfungames.com/quiz/5/play">
+    <meta property="og:image" content="https://1009.brainquiz.brainfungames.com/img/img/featured_brainfungames.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Can You Crack These Everyday Illusions? | brainfungames">
+    <meta name="twitter:description" content="Play this brainfungames quiz and answer fast to build your score.">
+    <meta name="twitter:image" content="https://1009.brainquiz.brainfungames.com/img/img/featured_brainfungames.jpg">
+    <meta name="csrf-token" content="M9HVbnE5BYPNZQ9JP0yYctIcpa50wBaLmdMXk5H2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://1009.brainquiz.brainfungames.com/css/css/wowo.css">
+    <link rel="icon" type="image/png" href="https://1009.brainquiz.brainfungames.com/favicon/favicon-96x96.png" sizes="96x96">
+    <script async data-ad-frequency-hint="30s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" data-ad-client="ca-pub-7052726085589556" crossorigin="anonymous" type="text/javascript"></script>
+    <script>
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adBreak = window.adConfig = function (options) {
+            window.adsbygoogle.push(options);
+        };
+        window.brainfungamesAdsReady = false;
+
+        window.adConfig({
+            preloadAdBreaks: 'on',
+            sound: 'off',
+            onReady: function () {
+                window.brainfungamesAdsReady = true;
+            },
+        });
+
+        window.brainfungamesInterstitial = function (name, done) {
+            const complete = typeof done === 'function' ? done : function () {};
+
+            if (!window.brainfungamesAdsReady || typeof window.adBreak !== 'function') {
+                complete({ breakStatus: 'notReady' });
+                return;
+            }
+
+            let finished = false;
+            const finish = function (placementInfo) {
+                if (finished) return;
+                finished = true;
+                complete(placementInfo || { breakStatus: 'other' });
+            };
+
+            try {
+                window.adBreak({
+                    type: 'next',
+                    name: name,
+                    beforeAd: function () {},
+                    afterAd: function () {},
+                    adBreakDone: finish,
+                });
+            } catch (error) {
+                finish({ breakStatus: 'error' });
+            }
+        };
+
+        window.brainfungamesRewarded = function (name, callbacks) {
+            const handlers = callbacks || {};
+
+            if (!window.brainfungamesAdsReady || typeof window.adBreak !== 'function') {
+                handlers.unavailable?.({ breakStatus: 'notReady' });
+                return;
+            }
+
+            let settled = false;
+            const settle = function (type, placementInfo) {
+                if (settled) return;
+                settled = true;
+                handlers[type]?.(placementInfo || {});
+            };
+
+            try {
+                window.adBreak({
+                    type: 'reward',
+                    name: name,
+                    beforeReward: function (showAdFn) {
+                        showAdFn();
+                    },
+                    adViewed: function () {
+                        settle('viewed', { breakStatus: 'viewed' });
+                    },
+                    adDismissed: function () {
+                        settle('dismissed', { breakStatus: 'dismissed' });
+                    },
+                    afterAd: function () {},
+                    adBreakDone: function (placementInfo) {
+                        if (!settled) settle('unavailable', placementInfo);
+                    },
+                });
+            } catch (error) {
+                settle('unavailable', { breakStatus: 'error' });
+            }
+        };
+
+        window.brainfungamesFetch = async function (url, options) {
+            const requestOptions = { credentials: 'same-origin', ...(options || {}) };
+            const headers = new Headers(requestOptions.headers || {});
+            const tokenMeta = document.querySelector('meta[name="csrf-token"]');
+
+            const applyCsrfToken = function (token) {
+                if (!token) return;
+
+                headers.set('X-CSRF-TOKEN', token);
+                headers.set('X-Requested-With', 'XMLHttpRequest');
+
+                if (requestOptions.body && String(headers.get('Content-Type') || '').includes('application/json')) {
+                    try {
+                        const payload = JSON.parse(requestOptions.body || '{}');
+                        payload._token = token;
+                        requestOptions.body = JSON.stringify(payload);
+                    } catch (error) {}
+                }
+            };
+
+            applyCsrfToken(tokenMeta?.content);
+            requestOptions.headers = headers;
+
+            let response = await fetch(url, requestOptions);
+            if (response.status !== 419) return response;
+
+            const tokenResponse = await fetch('https:\/\/1009.brainquiz.brainfungames.com\/csrf-token', {
+                credentials: 'same-origin',
+                cache: 'no-store',
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            });
+
+            if (!tokenResponse.ok) return response;
+
+            const data = await tokenResponse.json();
+            if (!data.token) return response;
+
+            tokenMeta?.setAttribute('content', data.token);
+            applyCsrfToken(data.token);
+
+            return fetch(url, requestOptions);
+        };
+    </script>
+    <link rel="preload" as="style" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CBzqT1S6.css" /><link rel="modulepreload" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CkRrTZh0.js" /><link rel="stylesheet" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CBzqT1S6.css" /><script type="module" src="https://1009.brainquiz.brainfungames.com/build/assets/app-CkRrTZh0.js"></script></head>
+<body class=" frontend-without-header  bg-slate-200 text-slate-900 antialiased" style="font-family: Montserrat, sans-serif; background-image: none !important;">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KJZVDBV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->    <div class="frontend-mobile-backdrop" aria-hidden="true"></div>
+        
+    <main>
+            <section class="quiz-play-content mobile-app-shell soft-app-shell min-h-screen px-4 pb-8 text-slate-900">
+        <div class="mx-auto w-full max-w-[430px]">
+            <div class="flex h-[46px] items-center gap-3 border-b border-slate-200 px-1">
+                <a href="https://1009.brainquiz.brainfungames.com/home" class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-base text-slate-700 shadow-sm hover:bg-teal-50 hover:text-teal-700"><i class="fas fa-arrow-left"></i></a>
+                <h1 class="truncate text-base font-black">Can You Crack These Everyday Illusions?</h1>
+            </div>
+
+            <div class="soft-ad mb-4 text-center">
+    <!-- Display_quiz -->
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:300px;height:250px"
+         data-ad-client="ca-pub-7052726085589556"
+         data-ad-slot="6153524542"></ins>
+    <script>
+        try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (error) {
+            console.warn('Display ad could not be requested.', error);
+        }
+    </script>
+</div>
+
+            <div class="quiz-play-status mb-8 flex items-center justify-between">
+                <div id="quizCounter" class="rounded-full bg-white px-4 py-2 text-sm font-black text-slate-700 shadow-sm ring-1 ring-slate-200">1/10</div>
+                <div class="flex h-16 w-16 items-center justify-center rounded-full border-4 border-amber-200 bg-white text-xl font-black text-amber-700 shadow-sm" id="quizTimer">40</div>
+            </div>
+
+            <div class="quiz-play-question mb-5 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-xl font-black leading-snug" id="questionText">Loading quiz question...</h2>
+            </div>
+
+            <div class="quiz-play-options space-y-3" id="optionsContainer"></div>
+
+            <div class="quiz-play-score mt-6 text-center text-sm font-black">Your Score : <span id="quizScore">0</span></div>
+
+            <div id="adTriggerModal" class="fixed inset-0 z-[20000] hidden items-center justify-center bg-slate-900/45 px-5">
+                <div class="w-full max-w-[330px] rounded-3xl border border-slate-200 bg-white p-6 text-center text-slate-900 shadow-2xl">
+                    <h2 class="text-3xl font-black text-teal-700">Awesome!</h2>
+                    <p class="mt-2 text-base font-black">You have been playing really well.</p>
+                    <p class="mt-2 text-sm font-bold text-slate-500">Watch an ad to unlock remaining questions</p>
+                    <button type="button" id="adContinueBtn" class="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-full bg-teal-600 px-6 py-3 text-sm font-black text-white">
+                        Continue <i class="fas fa-play"></i>
+                    </button>
+                    <button type="button" id="adQuitBtn" class="mt-4 text-sm font-bold text-slate-500 underline">Quit</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const selectedQuestions = [{"q":"What has keys but can\u0027t open locks, and space but no room?","opts":["A keyboard","A piano","A dictionary","A map"],"ans":"A keyboard"},{"q":"What has to be broken before you can use it?","opts":["A glass","A promise","A coconut","An egg"],"ans":"An egg"},{"q":"What belongs to you, but other people use it more than you do?","opts":["Your phone","Your name","Your money","Your house"],"ans":"Your name"},{"q":"I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?","opts":["An echo","A ghost","A cloud","A whistle"],"ans":"An echo"},{"q":"The more of this there is, the less you see. What is it?","opts":["Water","Fog","Darkness","Light"],"ans":"Darkness"}];
+        const quizTitle = "Can You Crack These Everyday Illusions?";
+        const categoryName = "Logic";
+        const categoryLogo = "https:\/\/1009.brainquiz.brainfungames.com\/img\/img\/logic.png";
+        const resultUrl = "https:\/\/1009.brainquiz.brainfungames.com\/well-played";
+        const finishUrl = "https:\/\/1009.brainquiz.brainfungames.com\/quiz\/5\/finish";
+        const correctIncrement = 20;
+        const wrongIncrement = -10;
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 40;
+        let timerInterval = null;
+        let optionsLocked = false;
+        let adUnlocked = false;
+
+        const questionTextElem = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const quizCounter = document.getElementById('quizCounter');
+        const quizTimer = document.getElementById('quizTimer');
+        const quizScore = document.getElementById('quizScore');
+        const adTriggerModal = document.getElementById('adTriggerModal');
+
+        function startTimer() {
+            quizTimer.textContent = String(timeLeft);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                quizTimer.textContent = String(Math.max(timeLeft, 0));
+                if (timeLeft <= 0) finishQuiz();
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex === 5 && !adUnlocked && selectedQuestions.length > 5) {
+                clearInterval(timerInterval);
+                adTriggerModal.classList.remove('hidden');
+                adTriggerModal.classList.add('flex');
+                return;
+            }
+
+            if (currentQuestionIndex >= selectedQuestions.length || currentQuestionIndex >= 10) {
+                finishQuiz();
+                return;
+            }
+
+            optionsLocked = false;
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            quizCounter.textContent = `${currentQuestionIndex + 1}/${Math.min(selectedQuestions.length, 10)}`;
+            questionTextElem.textContent = currentQuestion.q;
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.opts.forEach((optionText) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'min-h-[48px] w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-black text-slate-800 shadow-sm transition hover:border-teal-300 hover:bg-teal-50';
+                btn.textContent = optionText;
+                btn.addEventListener('click', () => handleOptionClick(btn, optionText, currentQuestion));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleOptionClick(clickedBtn, selectedText, questionObj) {
+            if (optionsLocked) return;
+            optionsLocked = true;
+            const buttons = optionsContainer.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+            const correctAnsText = questionObj.ans || '';
+            const isCorrect = selectedText.toLowerCase().trim() === correctAnsText.toLowerCase().trim();
+
+            if (isCorrect) {
+                clickedBtn.classList.add('!border-emerald-400', '!bg-emerald-100', '!text-emerald-900');
+                score += correctIncrement;
+            } else {
+                clickedBtn.classList.add('!border-rose-400', '!bg-rose-100', '!text-rose-900');
+                score += wrongIncrement;
+                buttons.forEach((btn) => {
+                    if (btn.textContent.toLowerCase().trim() === correctAnsText.toLowerCase().trim()) {
+                        btn.classList.add('!border-emerald-400', '!bg-emerald-100', '!text-emerald-900');
+                    }
+                });
+            }
+
+            quizScore.textContent = String(score);
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 900);
+        }
+
+        async function finishQuiz() {
+            clearInterval(timerInterval);
+            const totalCoinsWon = Math.max(0, score);
+            const balance = (parseInt(localStorage.getItem('ubal') || '100') || 100) + totalCoinsWon;
+            localStorage.setItem('ubal', String(balance));
+            localStorage.setItem('quiz_final_score', String(score));
+            localStorage.setItem('quiz_category_name', categoryName);
+            localStorage.setItem('quiz_category_logo', categoryLogo);
+            localStorage.setItem('quiz_title', quizTitle);
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+            await fetch(finishUrl, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: JSON.stringify({ score, _token: csrfToken }),
+            }).then(response => response.json()).then((data) => {
+                if (data.coins !== undefined) localStorage.setItem('ubal', String(data.coins));
+            }).catch(() => {});
+            window.location.href = resultUrl;
+        }
+
+        document.getElementById('adContinueBtn').addEventListener('click', () => {
+            adTriggerModal.classList.add('hidden');
+            adTriggerModal.classList.remove('flex');
+            runUnlockQuestionsAd(() => {
+                adUnlocked = true;
+                startTimer();
+                loadQuestion();
+            });
+        });
+
+        document.getElementById('adQuitBtn').addEventListener('click', finishQuiz);
+
+        if (selectedQuestions.length === 0) {
+            questionTextElem.textContent = 'This quiz does not have questions yet.';
+        } else {
+            startTimer();
+            loadQuestion();
+        }
+
+        function runUnlockQuestionsAd(done) {
+            window.brainfungamesRewarded('unlock_questions_reward', {
+                viewed: done,
+                dismissed: function () {
+                    adTriggerModal.classList.remove('hidden');
+                    adTriggerModal.classList.add('flex');
+                    document.querySelector('#adTriggerModal p:last-of-type').textContent = 'Complete the ad to unlock the remaining questions.';
+                },
+                unavailable: function () {
+                    adTriggerModal.classList.remove('hidden');
+                    adTriggerModal.classList.add('flex');
+                    document.querySelector('#adTriggerModal p:last-of-type').textContent = 'No reward ad is available right now. Please try again.';
+                },
+            });
+        }
+    </script>
+    </main>
+    <style>
+        html,
+        body {
+            background: #e2e8f0 !important;
+            background-image: none !important;
+            min-height: 100%;
+            height: auto !important;
+        }
+        body::before,
+        body::after {
+            content: none !important;
+            display: none !important;
+        }
+        .frontend-mobile-backdrop {
+            position: fixed;
+            inset: 0 auto 0 50%;
+            z-index: 0;
+            width: min(430px, 100vw);
+            min-height: 100vh;
+            min-height: 100dvh;
+            transform: translateX(-50%);
+            pointer-events: none;
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+        }
+        body > header,
+        body > main {
+            position: relative;
+            z-index: 1;
+        }
+        .mobile-app-shell {
+            max-width: 430px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+        body.frontend-with-header > main {
+            min-height: calc(100vh - 46px);
+            min-height: calc(100dvh - 46px);
+        }
+        body.frontend-with-header > main > .mobile-app-shell {
+            min-height: calc(100vh - 46px) !important;
+            min-height: calc(100dvh - 46px) !important;
+        }
+        body.frontend-without-header > main,
+        body.frontend-without-header > main > .mobile-app-shell {
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+        }
+        .frontend-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 16px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #222;
+            text-decoration: none;
+        }
+        .frontend-sidebar-item:hover {
+            background: #eefaf5;
+            color: #0f766e;
+        }
+        .frontend-sidebar-item i {
+            width: 22px;
+            text-align: center;
+            color: #64748b;
+        }
+        .soft-app-shell {
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+            background-image:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%) !important;
+        }
+        /* Shared compact rhythm for the 430px frontend experience. */
+        .soft-app-shell.px-4,
+        .soft-app-shell > .px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell > section.px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell .mx-3 {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > div.mx-auto {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > :not(.soft-ad):not(.mx-auto),
+        .soft-app-shell > section > div > :not(.soft-ad):not(.fixed) {
+            margin-left: 6px;
+            margin-right: 6px;
+            max-width: calc(100% - 12px);
+            box-sizing: border-box;
+        }
+        .soft-app-shell.pb-10,
+        .soft-app-shell.pb-8 {
+            padding-bottom: 20px !important;
+        }
+        .soft-app-shell.pt-5,
+        .soft-app-shell.pt-4,
+        .soft-app-shell > .pt-5,
+        .soft-app-shell > .pt-4 {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell > section {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell .p-6 {
+            padding: 18px !important;
+        }
+        .soft-app-shell .p-5 {
+            padding: 16px !important;
+        }
+        .soft-app-shell .p-4 {
+            padding: 12px !important;
+        }
+        .soft-app-shell .p-3 {
+            padding: 10px !important;
+        }
+        .soft-app-shell .px-5 {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+        }
+        .soft-app-shell .py-6 {
+            padding-top: 16px !important;
+            padding-bottom: 16px !important;
+        }
+        .soft-app-shell .py-5 {
+            padding-top: 14px !important;
+            padding-bottom: 14px !important;
+        }
+        .soft-app-shell .py-4 {
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-8 {
+            margin-bottom: 18px !important;
+        }
+        .soft-app-shell .mb-6 {
+            margin-bottom: 14px !important;
+        }
+        .soft-app-shell .mb-5 {
+            margin-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-4 {
+            margin-bottom: 10px !important;
+        }
+        .soft-app-shell .mb-3 {
+            margin-bottom: 8px !important;
+        }
+        .soft-app-shell .mt-7,
+        .soft-app-shell .mt-6 {
+            margin-top: 16px !important;
+        }
+        .soft-app-shell .mt-5 {
+            margin-top: 14px !important;
+        }
+        .soft-app-shell .mt-4 {
+            margin-top: 10px !important;
+        }
+        .soft-app-shell .mt-3 {
+            margin-top: 8px !important;
+        }
+        .soft-app-shell .mt-2 {
+            margin-top: 5px !important;
+        }
+        .soft-app-shell .gap-4 {
+            gap: 12px !important;
+        }
+        .soft-app-shell .gap-3 {
+            gap: 10px !important;
+        }
+        .soft-app-shell .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 12px !important;
+        }
+        .soft-app-shell .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 9px !important;
+        }
+        .soft-app-shell .h-\[46px\] {
+            height: 42px !important;
+        }
+        .soft-ad {
+            width: 100%;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            color: #94a3b8;
+            overflow: hidden;
+        }
+        .soft-ad .adsbygoogle {
+            display: block;
+            width: 100%;
+            min-height: 350px;
+        }
+        .quiz-play-content {
+            padding-bottom: 16px;
+        }
+        .quiz-play-content .quiz-play-status {
+            margin-bottom: 10px !important;
+            padding: 0 6px;
+        }
+        .quiz-play-content .quiz-play-question {
+            margin: 0 6px 10px !important;
+            padding: 14px !important;
+        }
+        .quiz-play-content .quiz-play-options {
+            margin: 0 6px;
+        }
+        .quiz-play-content .quiz-play-score {
+            margin-top: 12px !important;
+        }
+        :where(a, button, input, select, textarea):focus {
+            outline: none !important;
+        }
+        :where(a, button, input, select, textarea):focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18) !important;
+        }
+    </style>
+    <script>
+        function openFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.remove('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = 'calc(50% - 215px)';
+        }
+
+        function closeFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.add('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = '-300px';
+        }
+    </script>
+</body>
+</html>

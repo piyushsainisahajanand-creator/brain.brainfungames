@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Can You Identify These Iconic Y2K Gadgets? | Brain Fun Games</title>
+    <meta name="description" content="Play this Brain Fun Games quiz and answer fast to build your score.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://brainfungames.com/quiz/3/play/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Brain Fun Games">
+    <meta property="og:title" content="Can You Identify These Iconic Y2K Gadgets? | Brain Fun Games">
+    <meta property="og:description" content="Play this Brain Fun Games quiz and answer fast to build your score.">
+    <meta property="og:url" content="https://brainfungames.com/quiz/3/play/">
+    <meta property="og:image" content="https://brainfungames.com/img/featured.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Can You Identify These Iconic Y2K Gadgets? | Brain Fun Games">
+    <meta name="twitter:description" content="Play this Brain Fun Games quiz and answer fast to build your score.">
+    <meta name="twitter:image" content="https://brainfungames.com/img/featured.jpg">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="/css/wowo.css">
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96">
+    
+    <script src="/js/config.js"></script>
+    <script src="/js/ads.js"></script>
+    <link rel="stylesheet" href="/css/app.css" />    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3425709319024255" data-ad-frequency-hint="30s" crossorigin="anonymous"></script>
+</head>
+<body class=" frontend-without-header  bg-slate-200 text-slate-900 antialiased" style="font-family: Montserrat, sans-serif; background-image: none !important;">
+        <div class="frontend-mobile-backdrop" aria-hidden="true"></div>
+        
+    <main>
+            <section class="quiz-play-content mobile-app-shell soft-app-shell min-h-screen px-4 pb-8 text-slate-900">
+        <div class="mx-auto w-full max-w-[430px]">
+            <div class="flex h-[46px] items-center gap-3 border-b border-slate-200 px-1">
+                <a href="/home/" class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-base text-slate-700 shadow-sm hover:bg-teal-50 hover:text-teal-700"><i class="fas fa-arrow-left"></i></a>
+                <h1 class="truncate text-base font-black">Can You Identify These Iconic Y2K Gadgets?</h1>
+            </div>
+
+            <div class="soft-ad mb-4 text-center">
+    <!-- Display_quiz -->
+    <div data-bfg-ad="bfg_top"></div>
+</div>
+
+            <div class="quiz-play-status mb-8 flex items-center justify-between">
+                <div id="quizCounter" class="rounded-full bg-white px-4 py-2 text-sm font-black text-slate-700 shadow-sm ring-1 ring-slate-200">1/10</div>
+                <div class="flex h-16 w-16 items-center justify-center rounded-full border-4 border-amber-200 bg-white text-xl font-black text-amber-700 shadow-sm" id="quizTimer">40</div>
+            </div>
+
+            <div class="quiz-play-question mb-5 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-xl font-black leading-snug" id="questionText">Loading quiz question...</h2>
+            </div>
+
+            <div class="quiz-play-options space-y-3" id="optionsContainer"></div>
+
+            <div class="quiz-play-score mt-6 text-center text-sm font-black">Your Score : <span id="quizScore">0</span></div>
+
+            <div id="adTriggerModal" class="fixed inset-0 z-[20000] hidden items-center justify-center bg-slate-900/45 px-5">
+                <div class="w-full max-w-[330px] rounded-3xl border border-slate-200 bg-white p-6 text-center text-slate-900 shadow-2xl">
+                    <h2 class="text-3xl font-black text-teal-700">Awesome!</h2>
+                    <p class="mt-2 text-base font-black">You have been playing really well.</p>
+                    <p class="mt-2 text-sm font-bold text-slate-500">Watch an ad to unlock remaining questions</p>
+                    <button type="button" id="adContinueBtn" class="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-full bg-teal-600 px-6 py-3 text-sm font-black text-white">
+                        Continue <i class="fas fa-play"></i>
+                    </button>
+                    <button type="button" id="adQuitBtn" class="mt-4 text-sm font-bold text-slate-500 underline">Quit</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const selectedQuestions = [{"q":"Before smartphones, which pocket-sized device was essential for listening to a customized playlist?","opts":["Walkman","Boombox","MP3 Player","Discman"],"ans":"MP3 Player"},{"q":"What was the name of the popular digital pet toy in the late 90s and early 2000s?","opts":["Digimon","Tamagotchi","Giga Pet","Furby"],"ans":"Tamagotchi"},{"q":"What flip phone was the ultimate status symbol in 2004?","opts":["BlackBerry","Motorola Razr","Nokia 3310","Sony Ericsson"],"ans":"Motorola Razr"},{"q":"Which messaging software featured a running yellow man icon?","opts":["ICQ","MSN Messenger","AIM (AOL Instant Messenger)","Yahoo Messenger"],"ans":"AIM (AOL Instant Messenger)"},{"q":"Which gaming console introduced the \u0022DualShock\u0022 controller?","opts":["Nintendo 64","PlayStation","Sega Dreamcast","Xbox"],"ans":"PlayStation"}];
+        const quizTitle = "Can You Identify These Iconic Y2K Gadgets?";
+        const categoryName = "Nostalgia";
+        const categoryLogo = "/img/nostalgia.png";
+        const resultUrl = "/well-played/";
+        const correctIncrement = 20;
+        const wrongIncrement = -10;
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 40;
+        let timerInterval = null;
+        let optionsLocked = false;
+        let adUnlocked = false;
+
+        const questionTextElem = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const quizCounter = document.getElementById('quizCounter');
+        const quizTimer = document.getElementById('quizTimer');
+        const quizScore = document.getElementById('quizScore');
+        const adTriggerModal = document.getElementById('adTriggerModal');
+
+        function startTimer() {
+            quizTimer.textContent = String(timeLeft);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                quizTimer.textContent = String(Math.max(timeLeft, 0));
+                if (timeLeft <= 0) finishQuiz();
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex === 5 && !adUnlocked && selectedQuestions.length > 5) {
+                clearInterval(timerInterval);
+                adTriggerModal.classList.remove('hidden');
+                adTriggerModal.classList.add('flex');
+                return;
+            }
+
+            if (currentQuestionIndex >= selectedQuestions.length || currentQuestionIndex >= 10) {
+                finishQuiz();
+                return;
+            }
+
+            optionsLocked = false;
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            quizCounter.textContent = `${currentQuestionIndex + 1}/${Math.min(selectedQuestions.length, 10)}`;
+            questionTextElem.textContent = currentQuestion.q;
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.opts.forEach((optionText) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'min-h-[48px] w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-black text-slate-800 shadow-sm transition hover:border-teal-300 hover:bg-teal-50';
+                btn.textContent = optionText;
+                btn.addEventListener('click', () => handleOptionClick(btn, optionText, currentQuestion));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleOptionClick(clickedBtn, selectedText, questionObj) {
+            if (optionsLocked) return;
+            optionsLocked = true;
+            const buttons = optionsContainer.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+            const correctAnsText = questionObj.ans || '';
+            const isCorrect = selectedText.toLowerCase().trim() === correctAnsText.toLowerCase().trim();
+
+            if (isCorrect) {
+                clickedBtn.classList.add('!border-emerald-400', '!bg-emerald-100', '!text-emerald-900');
+                score += correctIncrement;
+            } else {
+                clickedBtn.classList.add('!border-rose-400', '!bg-rose-100', '!text-rose-900');
+                score += wrongIncrement;
+                buttons.forEach((btn) => {
+                    if (btn.textContent.toLowerCase().trim() === correctAnsText.toLowerCase().trim()) {
+                        btn.classList.add('!border-emerald-400', '!bg-emerald-100', '!text-emerald-900');
+                    }
+                });
+            }
+
+            quizScore.textContent = String(score);
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 900);
+        }
+
+        async function finishQuiz() {
+            clearInterval(timerInterval);
+            const totalCoinsWon = Math.max(0, score);
+            const balance = (parseInt(localStorage.getItem('ubal') || '100') || 100) + totalCoinsWon;
+            localStorage.setItem('ubal', String(balance));
+            localStorage.setItem('quiz_final_score', String(score));
+            localStorage.setItem('quiz_category_name', categoryName);
+            localStorage.setItem('quiz_category_logo', categoryLogo);
+            localStorage.setItem('quiz_title', quizTitle);
+            
+            window.location.href = resultUrl;
+        }
+
+        document.getElementById('adContinueBtn').addEventListener('click', () => {
+            adTriggerModal.classList.add('hidden');
+            adTriggerModal.classList.remove('flex');
+            runUnlockQuestionsAd(() => {
+                adUnlocked = true;
+                startTimer();
+                loadQuestion();
+            });
+        });
+
+        document.getElementById('adQuitBtn').addEventListener('click', finishQuiz);
+
+        if (selectedQuestions.length === 0) {
+            questionTextElem.textContent = 'This quiz does not have questions yet.';
+        } else {
+            startTimer();
+            loadQuestion();
+        }
+
+        function runUnlockQuestionsAd(done) {
+            window.bfgRewarded('unlock_questions_reward', {
+                viewed: done,
+                dismissed: function () {
+                    adTriggerModal.classList.remove('hidden');
+                    adTriggerModal.classList.add('flex');
+                    document.querySelector('#adTriggerModal p:last-of-type').textContent = 'Complete the ad to unlock the remaining questions.';
+                },
+                unavailable: function () {
+                    adTriggerModal.classList.remove('hidden');
+                    adTriggerModal.classList.add('flex');
+                    document.querySelector('#adTriggerModal p:last-of-type').textContent = 'No reward ad is available right now. Please try again.';
+                },
+            });
+        }
+    </script>
+    </main>
+    <style>
+        html,
+        body {
+            background: #e2e8f0 !important;
+            background-image: none !important;
+            min-height: 100%;
+            height: auto !important;
+        }
+        body::before,
+        body::after {
+            content: none !important;
+            display: none !important;
+        }
+        .frontend-mobile-backdrop {
+            position: fixed;
+            inset: 0 auto 0 50%;
+            z-index: 0;
+            width: min(430px, 100vw);
+            min-height: 100vh;
+            min-height: 100dvh;
+            transform: translateX(-50%);
+            pointer-events: none;
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+        }
+        body > header,
+        body > main {
+            position: relative;
+            z-index: 1;
+        }
+        .mobile-app-shell {
+            max-width: 430px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+        body.frontend-with-header > main {
+            min-height: calc(100vh - 46px);
+            min-height: calc(100dvh - 46px);
+        }
+        body.frontend-with-header > main > .mobile-app-shell {
+            min-height: calc(100vh - 46px) !important;
+            min-height: calc(100dvh - 46px) !important;
+        }
+        body.frontend-without-header > main,
+        body.frontend-without-header > main > .mobile-app-shell {
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+        }
+        .frontend-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 16px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #222;
+            text-decoration: none;
+        }
+        .frontend-sidebar-item:hover {
+            background: #eefaf5;
+            color: #0f766e;
+        }
+        .frontend-sidebar-item i {
+            width: 22px;
+            text-align: center;
+            color: #64748b;
+        }
+        .soft-app-shell {
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+            background-image:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%) !important;
+        }
+        /* Shared compact rhythm for the 430px frontend experience. */
+        .soft-app-shell.px-4,
+        .soft-app-shell > .px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell > section.px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell .mx-3 {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > div.mx-auto {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > :not(.soft-ad):not(.mx-auto),
+        .soft-app-shell > section > div > :not(.soft-ad):not(.fixed) {
+            margin-left: 6px;
+            margin-right: 6px;
+            max-width: calc(100% - 12px);
+            box-sizing: border-box;
+        }
+        .soft-app-shell.pb-10,
+        .soft-app-shell.pb-8 {
+            padding-bottom: 20px !important;
+        }
+        .soft-app-shell.pt-5,
+        .soft-app-shell.pt-4,
+        .soft-app-shell > .pt-5,
+        .soft-app-shell > .pt-4 {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell > section {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell .p-6 {
+            padding: 18px !important;
+        }
+        .soft-app-shell .p-5 {
+            padding: 16px !important;
+        }
+        .soft-app-shell .p-4 {
+            padding: 12px !important;
+        }
+        .soft-app-shell .p-3 {
+            padding: 10px !important;
+        }
+        .soft-app-shell .px-5 {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+        }
+        .soft-app-shell .py-6 {
+            padding-top: 16px !important;
+            padding-bottom: 16px !important;
+        }
+        .soft-app-shell .py-5 {
+            padding-top: 14px !important;
+            padding-bottom: 14px !important;
+        }
+        .soft-app-shell .py-4 {
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-8 {
+            margin-bottom: 18px !important;
+        }
+        .soft-app-shell .mb-6 {
+            margin-bottom: 14px !important;
+        }
+        .soft-app-shell .mb-5 {
+            margin-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-4 {
+            margin-bottom: 10px !important;
+        }
+        .soft-app-shell .mb-3 {
+            margin-bottom: 8px !important;
+        }
+        .soft-app-shell .mt-7,
+        .soft-app-shell .mt-6 {
+            margin-top: 16px !important;
+        }
+        .soft-app-shell .mt-5 {
+            margin-top: 14px !important;
+        }
+        .soft-app-shell .mt-4 {
+            margin-top: 10px !important;
+        }
+        .soft-app-shell .mt-3 {
+            margin-top: 8px !important;
+        }
+        .soft-app-shell .mt-2 {
+            margin-top: 5px !important;
+        }
+        .soft-app-shell .gap-4 {
+            gap: 12px !important;
+        }
+        .soft-app-shell .gap-3 {
+            gap: 10px !important;
+        }
+        .soft-app-shell .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 12px !important;
+        }
+        .soft-app-shell .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 9px !important;
+        }
+        .soft-app-shell .h-\[46px\] {
+            height: 42px !important;
+        }
+        .soft-ad {
+            width: 100%;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            color: #94a3b8;
+            overflow: hidden;
+        }
+        .soft-ad .adsbygoogle {
+            display: block;
+            width: 100%;
+            min-height: 350px;
+        }
+        .quiz-play-content {
+            padding-bottom: 16px;
+        }
+        .quiz-play-content .quiz-play-status {
+            margin-bottom: 10px !important;
+            padding: 0 6px;
+        }
+        .quiz-play-content .quiz-play-question {
+            margin: 0 6px 10px !important;
+            padding: 14px !important;
+        }
+        .quiz-play-content .quiz-play-options {
+            margin: 0 6px;
+        }
+        .quiz-play-content .quiz-play-score {
+            margin-top: 12px !important;
+        }
+        :where(a, button, input, select, textarea):focus {
+            outline: none !important;
+        }
+        :where(a, button, input, select, textarea):focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18) !important;
+        }
+    </style>
+    <script>
+        function openFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.remove('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = 'calc(50% - 215px)';
+        }
+
+        function closeFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.add('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = '-300px';
+        }
+    </script>
+</body>
+</html>

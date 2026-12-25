@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+<script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5KJZVDBV');
+</script>
+<!-- End Google Tag Manager -->    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Play Online Quizzes &amp; Earn Coins | brainfungames</title>
+    <meta name="description" content="Explore fun quiz categories, play quick knowledge challenges, earn coins, and discover fresh quizzes on brainfungames.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://1009.brainquiz.brainfungames.com/home">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="brainfungames">
+    <meta property="og:title" content="Play Online Quizzes &amp; Earn Coins | brainfungames">
+    <meta property="og:description" content="Explore fun quiz categories, play quick knowledge challenges, earn coins, and discover fresh quizzes on brainfungames.">
+    <meta property="og:url" content="https://1009.brainquiz.brainfungames.com/home">
+    <meta property="og:image" content="https://1009.brainquiz.brainfungames.com/img/img/featured_brainfungames.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Play Online Quizzes &amp; Earn Coins | brainfungames">
+    <meta name="twitter:description" content="Explore fun quiz categories, play quick knowledge challenges, earn coins, and discover fresh quizzes on brainfungames.">
+    <meta name="twitter:image" content="https://1009.brainquiz.brainfungames.com/img/img/featured_brainfungames.jpg">
+    <meta name="csrf-token" content="R3EVKMKTOpsLLUD2rf58suUfu1YWxt3dSAwXywpK">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://1009.brainquiz.brainfungames.com/css/css/wowo.css">
+    <link rel="icon" type="image/png" href="https://1009.brainquiz.brainfungames.com/favicon/favicon-96x96.png" sizes="96x96">
+    <script async data-ad-frequency-hint="30s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" data-ad-client="ca-pub-7052726085589556" crossorigin="anonymous" type="text/javascript"></script>
+    <script>
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adBreak = window.adConfig = function (options) {
+            window.adsbygoogle.push(options);
+        };
+        window.brainfungamesAdsReady = false;
+
+        window.adConfig({
+            preloadAdBreaks: 'on',
+            sound: 'off',
+            onReady: function () {
+                window.brainfungamesAdsReady = true;
+            },
+        });
+
+        window.brainfungamesInterstitial = function (name, done) {
+            const complete = typeof done === 'function' ? done : function () {};
+
+            if (!window.brainfungamesAdsReady || typeof window.adBreak !== 'function') {
+                complete({ breakStatus: 'notReady' });
+                return;
+            }
+
+            let finished = false;
+            const finish = function (placementInfo) {
+                if (finished) return;
+                finished = true;
+                complete(placementInfo || { breakStatus: 'other' });
+            };
+
+            try {
+                window.adBreak({
+                    type: 'next',
+                    name: name,
+                    beforeAd: function () {},
+                    afterAd: function () {},
+                    adBreakDone: finish,
+                });
+            } catch (error) {
+                finish({ breakStatus: 'error' });
+            }
+        };
+
+        window.brainfungamesRewarded = function (name, callbacks) {
+            const handlers = callbacks || {};
+
+            if (!window.brainfungamesAdsReady || typeof window.adBreak !== 'function') {
+                handlers.unavailable?.({ breakStatus: 'notReady' });
+                return;
+            }
+
+            let settled = false;
+            const settle = function (type, placementInfo) {
+                if (settled) return;
+                settled = true;
+                handlers[type]?.(placementInfo || {});
+            };
+
+            try {
+                window.adBreak({
+                    type: 'reward',
+                    name: name,
+                    beforeReward: function (showAdFn) {
+                        showAdFn();
+                    },
+                    adViewed: function () {
+                        settle('viewed', { breakStatus: 'viewed' });
+                    },
+                    adDismissed: function () {
+                        settle('dismissed', { breakStatus: 'dismissed' });
+                    },
+                    afterAd: function () {},
+                    adBreakDone: function (placementInfo) {
+                        if (!settled) settle('unavailable', placementInfo);
+                    },
+                });
+            } catch (error) {
+                settle('unavailable', { breakStatus: 'error' });
+            }
+        };
+
+        window.brainfungamesFetch = async function (url, options) {
+            const requestOptions = { credentials: 'same-origin', ...(options || {}) };
+            const headers = new Headers(requestOptions.headers || {});
+            const tokenMeta = document.querySelector('meta[name="csrf-token"]');
+
+            const applyCsrfToken = function (token) {
+                if (!token) return;
+
+                headers.set('X-CSRF-TOKEN', token);
+                headers.set('X-Requested-With', 'XMLHttpRequest');
+
+                if (requestOptions.body && String(headers.get('Content-Type') || '').includes('application/json')) {
+                    try {
+                        const payload = JSON.parse(requestOptions.body || '{}');
+                        payload._token = token;
+                        requestOptions.body = JSON.stringify(payload);
+                    } catch (error) {}
+                }
+            };
+
+            applyCsrfToken(tokenMeta?.content);
+            requestOptions.headers = headers;
+
+            let response = await fetch(url, requestOptions);
+            if (response.status !== 419) return response;
+
+            const tokenResponse = await fetch('https:\/\/1009.brainquiz.brainfungames.com\/csrf-token', {
+                credentials: 'same-origin',
+                cache: 'no-store',
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            });
+
+            if (!tokenResponse.ok) return response;
+
+            const data = await tokenResponse.json();
+            if (!data.token) return response;
+
+            tokenMeta?.setAttribute('content', data.token);
+            applyCsrfToken(data.token);
+
+            return fetch(url, requestOptions);
+        };
+    </script>
+    <link rel="preload" as="style" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CBzqT1S6.css" /><link rel="modulepreload" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CkRrTZh0.js" /><link rel="stylesheet" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CBzqT1S6.css" /><script type="module" src="https://1009.brainquiz.brainfungames.com/build/assets/app-CkRrTZh0.js"></script></head>
+<body class=" frontend-with-header  bg-slate-200 text-slate-900 antialiased" style="font-family: Montserrat, sans-serif; background-image: none !important;">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KJZVDBV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->    <div class="frontend-mobile-backdrop" aria-hidden="true"></div>
+        <div id="sidebarOverlay" onclick="closeFrontendSidebar()" class="fixed inset-0 z-[10000] hidden bg-black/60"></div>
+    <aside id="sidebarMenu" class="fixed top-0 z-[10001] h-screen w-[285px] overflow-y-auto bg-white text-slate-950 shadow-2xl transition-all duration-300" style="left: -300px;">
+        <div class="relative bg-gradient-to-br from-[#e7f6ef] to-[#dbeafe] px-5 pb-6 pt-8">
+            <button onclick="closeFrontendSidebar()" class="absolute right-4 top-4 text-xl text-slate-700" aria-label="Close sidebar"><i class="fas fa-times"></i></button>
+            <div class="mt-3 flex items-center gap-4">
+                <div class="flex h-14 w-14 items-center justify-center rounded-full border border-white bg-white text-2xl text-teal-700 shadow-sm"><i class="fas fa-user"></i></div>
+                <div>
+                    <div class="text-sm font-black text-slate-900"> Guest User </div>
+                                            <a href="https://1009.brainquiz.brainfungames.com/login" class="text-xs font-bold text-teal-700 underline">Join brainfungames</a>
+                                    </div>
+            </div>
+        </div>
+        <nav class="py-2">
+            <a href="https://1009.brainquiz.brainfungames.com/wallet" class="frontend-sidebar-item"><i class="fas fa-coins"></i> Coins Wallet</a>
+            <a href="https://1009.brainquiz.brainfungames.com/quiz-rules" class="frontend-sidebar-item"><i class="fas fa-list-alt"></i> Quiz Rules</a>
+            <a href="https://1009.brainquiz.brainfungames.com/contact" class="frontend-sidebar-item"><i class="fas fa-envelope"></i> Contact us</a>
+            <a href="https://1009.brainquiz.brainfungames.com/partner" class="frontend-sidebar-item"><i class="fas fa-handshake"></i> Partner us</a>
+            <a href="https://1009.brainquiz.brainfungames.com/privacy" class="frontend-sidebar-item"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+            <a href="https://1009.brainquiz.brainfungames.com/terms" class="frontend-sidebar-item"><i class="far fa-file-alt"></i> Terms of Use</a>
+            <a href="https://1009.brainquiz.brainfungames.com/cookie" class="frontend-sidebar-item"><i class="fas fa-cookie-bite"></i> Cookie Policy</a>
+                    </nav>
+    </aside>
+
+    <header class="mobile-app-shell mx-auto w-full border-b border-slate-200 bg-white/95 shadow-sm">
+        <div class="flex h-[46px] w-full items-center justify-between px-3.5">
+            <div class="flex items-center gap-3">
+                <button onclick="openFrontendSidebar()" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-base text-slate-700 hover:bg-teal-50 hover:text-teal-700" aria-label="Open sidebar"><i class="fas fa-bars"></i></button>
+                <a href="https://1009.brainquiz.brainfungames.com/home" class="text-[17px] font-black leading-none text-slate-950 no-underline">brainfungames</a>
+            </div>
+            <a href="https://1009.brainquiz.brainfungames.com/recent-winners" class="shrink-0 rounded-full bg-teal-50 px-3.5 py-1.5 text-[10px] font-black text-teal-800 no-underline shadow-sm ring-1 ring-teal-100">Recent Winners</a>
+        </div>
+    </header>
+    
+    <main>
+            <section class="mobile-app-shell soft-app-shell min-h-screen px-4 pb-10 pt-4 text-slate-900">
+        <div class="mx-auto w-full max-w-[430px]">
+            <div class="soft-ad mb-4 text-center">
+    <!-- Display_quiz -->
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:300px;height:250px"
+         data-ad-client="ca-pub-7052726085589556"
+         data-ad-slot="6153524542"></ins>
+    <script>
+        try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (error) {
+            console.warn('Display ad could not be requested.', error);
+        }
+    </script>
+</div>
+
+            <div class="mb-5 text-center">
+                <div class="mb-3 flex items-center justify-center gap-2">
+                    <img src="https://1009.brainquiz.brainfungames.com/img/img/coin.png" class="h-8 w-8" alt="Coins">
+                    <span id="homeCoins" class="text-2xl font-black">100</span>
+                </div>
+                <button type="button" id="earnFreeCoinsBtn" onclick="earnFreeCoins()" class="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-amber-200 bg-amber-100 px-5 py-2 text-sm font-black text-amber-900 shadow-sm">
+                    <img src="https://1009.brainquiz.brainfungames.com/img/img/coin1.png" style="height:25px;width:25px" class="object-contain" alt="">
+                    <span id="earnFreeCoinsText">Earn free coins</span>
+                </button>
+                <p id="earnFreeCoinsMessage" class="mt-2 hidden text-[11px] font-bold text-slate-500"></p>
+            </div>
+
+            <div class="mb-5 flex items-center gap-2">
+                <button type="button" id="categoryScrollLeft" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-teal-50 hover:text-teal-700">
+                    <i class="fas fa-chevron-left text-[11px]"></i>
+                </button>
+                <div id="categoryScroller" class="min-w-0 flex-1 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    <div class="flex min-w-max gap-2 py-1">
+                        <button type="button" data-category-filter="all" class="category-filter is-active rounded-full bg-teal-600 px-5 py-2 text-[12px] font-black text-white shadow-sm ring-1 ring-teal-600 transition">All</button>
+                                                    <button type="button" data-category-filter="1" class="category-filter rounded-full bg-white px-5 py-2 text-[12px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-teal-50 hover:text-teal-700">
+                                Personality
+                            </button>
+                                                    <button type="button" data-category-filter="2" class="category-filter rounded-full bg-white px-5 py-2 text-[12px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-teal-50 hover:text-teal-700">
+                                Nostalgia
+                            </button>
+                                                    <button type="button" data-category-filter="3" class="category-filter rounded-full bg-white px-5 py-2 text-[12px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-teal-50 hover:text-teal-700">
+                                Logic
+                            </button>
+                                                    <button type="button" data-category-filter="4" class="category-filter rounded-full bg-white px-5 py-2 text-[12px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-teal-50 hover:text-teal-700">
+                                Culture
+                            </button>
+                                            </div>
+                </div>
+                <button type="button" id="categoryScrollRight" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-teal-50 hover:text-teal-700">
+                    <i class="fas fa-chevron-right text-[11px]"></i>
+                </button>
+            </div>
+
+            <div id="quizGrid" class="grid gap-4">
+                                                        <article data-category-id="1" class="quiz-card rounded-2xl bg-white p-4 text-slate-950 shadow-sm ring-1 ring-slate-200">
+                        <div class="flex gap-4">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-lg font-black">
+                                <img src="https://1009.brainquiz.brainfungames.com/img/img/personality.png" onerror="this.style.display='none'; this.parentElement.textContent='PE';" class="h-full w-full object-cover" alt="">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-black uppercase text-teal-700">Personality</div>
+                                <h2 class="mt-0.5 text-base font-black leading-tight">Which Color Represents Your Hidden Genius?</h2>
+                                <p class="mt-1 text-[11px] font-bold text-slate-400">Winner announcement: 00:25:23</p>
+                                <div class="mt-3 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-1 text-[12px] font-black text-slate-700">
+                                            <span>Entry:</span>
+                                            <img src="https://1009.brainquiz.brainfungames.com/img/img/coin.png" class="h-4 w-4" alt="">
+                                            <span>10</span>
+                                        </div>
+                                        <div class="mt-1 text-[11px] font-bold text-emerald-700"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Live</div>
+                                    </div>
+                                    <a href="https://1009.brainquiz.brainfungames.com/quiz/1/entry" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm text-white shadow-sm transition hover:bg-teal-700 hover:no-underline">
+                                        <i class="fas fa-play ml-0.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                                                        <article data-category-id="1" class="quiz-card rounded-2xl bg-white p-4 text-slate-950 shadow-sm ring-1 ring-slate-200">
+                        <div class="flex gap-4">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-lg font-black">
+                                <img src="https://1009.brainquiz.brainfungames.com/img/img/personality.png" onerror="this.style.display='none'; this.parentElement.textContent='PE';" class="h-full w-full object-cover" alt="">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-black uppercase text-teal-700">Personality</div>
+                                <h2 class="mt-0.5 text-base font-black leading-tight">The Animal Instinct Test: What&#039;s Your Spirit Creature?</h2>
+                                <p class="mt-1 text-[11px] font-bold text-slate-400">Winner announcement: 00:25:23</p>
+                                <div class="mt-3 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-1 text-[12px] font-black text-slate-700">
+                                            <span>Entry:</span>
+                                            <img src="https://1009.brainquiz.brainfungames.com/img/img/coin.png" class="h-4 w-4" alt="">
+                                            <span>15</span>
+                                        </div>
+                                        <div class="mt-1 text-[11px] font-bold text-emerald-700"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Live</div>
+                                    </div>
+                                    <a href="https://1009.brainquiz.brainfungames.com/quiz/2/entry" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm text-white shadow-sm transition hover:bg-teal-700 hover:no-underline">
+                                        <i class="fas fa-play ml-0.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                                                        <article data-category-id="2" class="quiz-card rounded-2xl bg-white p-4 text-slate-950 shadow-sm ring-1 ring-slate-200">
+                        <div class="flex gap-4">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-lg font-black">
+                                <img src="https://1009.brainquiz.brainfungames.com/img/img/nostalgia.png" onerror="this.style.display='none'; this.parentElement.textContent='NO';" class="h-full w-full object-cover" alt="">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-black uppercase text-teal-700">Nostalgia</div>
+                                <h2 class="mt-0.5 text-base font-black leading-tight">Can You Identify These Iconic Y2K Gadgets?</h2>
+                                <p class="mt-1 text-[11px] font-bold text-slate-400">Winner announcement: 00:25:23</p>
+                                <div class="mt-3 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-1 text-[12px] font-black text-slate-700">
+                                            <span>Entry:</span>
+                                            <img src="https://1009.brainquiz.brainfungames.com/img/img/coin.png" class="h-4 w-4" alt="">
+                                            <span>20</span>
+                                        </div>
+                                        <div class="mt-1 text-[11px] font-bold text-emerald-700"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Live</div>
+                                    </div>
+                                    <a href="https://1009.brainquiz.brainfungames.com/quiz/3/entry" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm text-white shadow-sm transition hover:bg-teal-700 hover:no-underline">
+                                        <i class="fas fa-play ml-0.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                                                        <article data-category-id="2" class="quiz-card rounded-2xl bg-white p-4 text-slate-950 shadow-sm ring-1 ring-slate-200">
+                        <div class="flex gap-4">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-lg font-black">
+                                <img src="https://1009.brainquiz.brainfungames.com/img/img/nostalgia.png" onerror="this.style.display='none'; this.parentElement.textContent='NO';" class="h-full w-full object-cover" alt="">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-black uppercase text-teal-700">Nostalgia</div>
+                                <h2 class="mt-0.5 text-base font-black leading-tight">The Ultimate 80s Movie Quiz for True Fanatics</h2>
+                                <p class="mt-1 text-[11px] font-bold text-slate-400">Winner announcement: 00:25:23</p>
+                                <div class="mt-3 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-1 text-[12px] font-black text-slate-700">
+                                            <span>Entry:</span>
+                                            <img src="https://1009.brainquiz.brainfungames.com/img/img/coin.png" class="h-4 w-4" alt="">
+                                            <span>25</span>
+                                        </div>
+                                        <div class="mt-1 text-[11px] font-bold text-emerald-700"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Live</div>
+                                    </div>
+                                    <a href="https://1009.brainquiz.brainfungames.com/quiz/4/entry" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm text-white shadow-sm transition hover:bg-teal-700 hover:no-underline">
+                                        <i class="fas fa-play ml-0.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                                                        <article data-category-id="3" class="quiz-card rounded-2xl bg-white p-4 text-slate-950 shadow-sm ring-1 ring-slate-200">
+                        <div class="flex gap-4">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-lg font-black">
+                                <img src="https://1009.brainquiz.brainfungames.com/img/img/logic.png" onerror="this.style.display='none'; this.parentElement.textContent='LO';" class="h-full w-full object-cover" alt="">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-black uppercase text-teal-700">Logic</div>
+                                <h2 class="mt-0.5 text-base font-black leading-tight">Can You Crack These Everyday Illusions?</h2>
+                                <p class="mt-1 text-[11px] font-bold text-slate-400">Winner announcement: 00:25:23</p>
+                                <div class="mt-3 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-1 text-[12px] font-black text-slate-700">
+                                            <span>Entry:</span>
+                                            <img src="https://1009.brainquiz.brainfungames.com/img/img/coin.png" class="h-4 w-4" alt="">
+                                            <span>30</span>
+                                        </div>
+                                        <div class="mt-1 text-[11px] font-bold text-emerald-700"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Live</div>
+                                    </div>
+                                    <a href="https://1009.brainquiz.brainfungames.com/quiz/5/entry" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm text-white shadow-sm transition hover:bg-teal-700 hover:no-underline">
+                                        <i class="fas fa-play ml-0.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                                                        <article data-category-id="3" class="quiz-card rounded-2xl bg-white p-4 text-slate-950 shadow-sm ring-1 ring-slate-200">
+                        <div class="flex gap-4">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-lg font-black">
+                                <img src="https://1009.brainquiz.brainfungames.com/img/img/logic.png" onerror="this.style.display='none'; this.parentElement.textContent='LO';" class="h-full w-full object-cover" alt="">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-black uppercase text-teal-700">Logic</div>
+                                <h2 class="mt-0.5 text-base font-black leading-tight">The Missing Pattern: Only 2% Can Score 10/10</h2>
+                                <p class="mt-1 text-[11px] font-bold text-slate-400">Winner announcement: 00:25:23</p>
+                                <div class="mt-3 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-1 text-[12px] font-black text-slate-700">
+                                            <span>Entry:</span>
+                                            <img src="https://1009.brainquiz.brainfungames.com/img/img/coin.png" class="h-4 w-4" alt="">
+                                            <span>35</span>
+                                        </div>
+                                        <div class="mt-1 text-[11px] font-bold text-emerald-700"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Live</div>
+                                    </div>
+                                    <a href="https://1009.brainquiz.brainfungames.com/quiz/6/entry" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm text-white shadow-sm transition hover:bg-teal-700 hover:no-underline">
+                                        <i class="fas fa-play ml-0.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                                                        <article data-category-id="4" class="quiz-card rounded-2xl bg-white p-4 text-slate-950 shadow-sm ring-1 ring-slate-200">
+                        <div class="flex gap-4">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-lg font-black">
+                                <img src="https://1009.brainquiz.brainfungames.com/img/img/culture.png" onerror="this.style.display='none'; this.parentElement.textContent='CU';" class="h-full w-full object-cover" alt="">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-black uppercase text-teal-700">Culture</div>
+                                <h2 class="mt-0.5 text-base font-black leading-tight">The Street Food Master Challenge</h2>
+                                <p class="mt-1 text-[11px] font-bold text-slate-400">Winner announcement: 00:25:23</p>
+                                <div class="mt-3 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-1 text-[12px] font-black text-slate-700">
+                                            <span>Entry:</span>
+                                            <img src="https://1009.brainquiz.brainfungames.com/img/img/coin.png" class="h-4 w-4" alt="">
+                                            <span>40</span>
+                                        </div>
+                                        <div class="mt-1 text-[11px] font-bold text-emerald-700"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Live</div>
+                                    </div>
+                                    <a href="https://1009.brainquiz.brainfungames.com/quiz/7/entry" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm text-white shadow-sm transition hover:bg-teal-700 hover:no-underline">
+                                        <i class="fas fa-play ml-0.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                                                        <article data-category-id="4" class="quiz-card rounded-2xl bg-white p-4 text-slate-950 shadow-sm ring-1 ring-slate-200">
+                        <div class="flex gap-4">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-lg font-black">
+                                <img src="https://1009.brainquiz.brainfungames.com/img/img/culture.png" onerror="this.style.display='none'; this.parentElement.textContent='CU';" class="h-full w-full object-cover" alt="">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-black uppercase text-teal-700">Culture</div>
+                                <h2 class="mt-0.5 text-base font-black leading-tight">Guess The Landmark: Unseen Angles</h2>
+                                <p class="mt-1 text-[11px] font-bold text-slate-400">Winner announcement: 00:25:23</p>
+                                <div class="mt-3 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-1 text-[12px] font-black text-slate-700">
+                                            <span>Entry:</span>
+                                            <img src="https://1009.brainquiz.brainfungames.com/img/img/coin.png" class="h-4 w-4" alt="">
+                                            <span>50</span>
+                                        </div>
+                                        <div class="mt-1 text-[11px] font-bold text-emerald-700"><span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Live</div>
+                                    </div>
+                                    <a href="https://1009.brainquiz.brainfungames.com/quiz/8/entry" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm text-white shadow-sm transition hover:bg-teal-700 hover:no-underline">
+                                        <i class="fas fa-play ml-0.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                                <div id="emptyFilteredQuizzes" class="hidden rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm font-bold text-slate-500">No quizzes in this category yet.</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const homeCoins = document.getElementById('homeCoins');
+        homeCoins.textContent = localStorage.getItem('ubal') || "100";
+
+        let freeCoinsAdRunning = false;
+
+        function earnFreeCoins() {
+            if (freeCoinsAdRunning) return;
+
+            const button = document.getElementById('earnFreeCoinsBtn');
+            const text = document.getElementById('earnFreeCoinsText');
+            const message = document.getElementById('earnFreeCoinsMessage');
+            freeCoinsAdRunning = true;
+            button.disabled = true;
+            text.textContent = 'Loading Ad...';
+            message.classList.add('hidden');
+
+            const reset = (label) => {
+                freeCoinsAdRunning = false;
+                button.disabled = false;
+                text.textContent = label || 'Earn free coins';
+            };
+
+            window.brainfungamesRewarded('home_free_coins_reward', {
+                viewed: function () {
+                    const nextBalance = (parseInt(localStorage.getItem('ubal') || homeCoins.textContent || '100') || 100) + 100;
+                    localStorage.setItem('ubal', String(nextBalance));
+                    homeCoins.textContent = String(nextBalance);
+                    message.textContent = '100 coins added to your balance.';
+                    message.className = 'mt-2 text-[11px] font-bold text-emerald-700';
+                    reset('Earn free coins');
+                },
+                dismissed: function () {
+                    message.textContent = 'Complete the ad to receive free coins.';
+                    message.className = 'mt-2 text-[11px] font-bold text-amber-700';
+                    reset('Try again');
+                },
+                unavailable: function () {
+                    message.textContent = '';
+                    message.className = 'mt-2 hidden text-[11px] font-bold text-slate-500';
+                    reset('Earn free coins');
+                },
+            });
+        }
+
+        document.querySelectorAll('.category-filter').forEach((button) => {
+            button.addEventListener('click', () => {
+                const selected = button.dataset.categoryFilter;
+                let visibleCount = 0;
+
+                document.querySelectorAll('.category-filter').forEach((filter) => {
+                    const isActive = filter === button;
+
+                    filter.classList.remove(
+                        'bg-teal-600',
+                        'bg-white',
+                        'text-white',
+                        'text-slate-600',
+                        'ring-teal-600',
+                        'ring-slate-200'
+                    );
+
+                    filter.classList.add(
+                        isActive ? 'bg-teal-600' : 'bg-white',
+                        isActive ? 'text-white' : 'text-slate-600',
+                        isActive ? 'ring-teal-600' : 'ring-slate-200'
+                    );
+                    filter.classList.toggle('is-active', isActive);
+                });
+
+                document.querySelectorAll('.quiz-card').forEach((card) => {
+                    const isVisible = selected === 'all' || card.dataset.categoryId === selected;
+                    card.classList.toggle('hidden', !isVisible);
+                    if (isVisible) visibleCount++;
+                });
+
+                document.getElementById('emptyFilteredQuizzes')?.classList.toggle('hidden', visibleCount !== 0);
+            });
+        });
+
+        const categoryScroller = document.getElementById('categoryScroller');
+        document.getElementById('categoryScrollLeft')?.addEventListener('click', () => {
+            categoryScroller?.scrollBy({ left: -160, behavior: 'smooth' });
+        });
+        document.getElementById('categoryScrollRight')?.addEventListener('click', () => {
+            categoryScroller?.scrollBy({ left: 160, behavior: 'smooth' });
+        });
+    </script>
+    <style>
+        .category-filter.is-active,
+        .category-filter.is-active:hover {
+            background-color: #0d9488 !important;
+            color: #ffffff !important;
+            --tw-ring-color: #0d9488 !important;
+        }
+    </style>
+    </main>
+    <style>
+        html,
+        body {
+            background: #e2e8f0 !important;
+            background-image: none !important;
+            min-height: 100%;
+            height: auto !important;
+        }
+        body::before,
+        body::after {
+            content: none !important;
+            display: none !important;
+        }
+        .frontend-mobile-backdrop {
+            position: fixed;
+            inset: 0 auto 0 50%;
+            z-index: 0;
+            width: min(430px, 100vw);
+            min-height: 100vh;
+            min-height: 100dvh;
+            transform: translateX(-50%);
+            pointer-events: none;
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+        }
+        body > header,
+        body > main {
+            position: relative;
+            z-index: 1;
+        }
+        .mobile-app-shell {
+            max-width: 430px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+        body.frontend-with-header > main {
+            min-height: calc(100vh - 46px);
+            min-height: calc(100dvh - 46px);
+        }
+        body.frontend-with-header > main > .mobile-app-shell {
+            min-height: calc(100vh - 46px) !important;
+            min-height: calc(100dvh - 46px) !important;
+        }
+        body.frontend-without-header > main,
+        body.frontend-without-header > main > .mobile-app-shell {
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+        }
+        .frontend-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 16px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #222;
+            text-decoration: none;
+        }
+        .frontend-sidebar-item:hover {
+            background: #eefaf5;
+            color: #0f766e;
+        }
+        .frontend-sidebar-item i {
+            width: 22px;
+            text-align: center;
+            color: #64748b;
+        }
+        .soft-app-shell {
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+            background-image:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%) !important;
+        }
+        /* Shared compact rhythm for the 430px frontend experience. */
+        .soft-app-shell.px-4,
+        .soft-app-shell > .px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell > section.px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell .mx-3 {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > div.mx-auto {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > :not(.soft-ad):not(.mx-auto),
+        .soft-app-shell > section > div > :not(.soft-ad):not(.fixed) {
+            margin-left: 6px;
+            margin-right: 6px;
+            max-width: calc(100% - 12px);
+            box-sizing: border-box;
+        }
+        .soft-app-shell.pb-10,
+        .soft-app-shell.pb-8 {
+            padding-bottom: 20px !important;
+        }
+        .soft-app-shell.pt-5,
+        .soft-app-shell.pt-4,
+        .soft-app-shell > .pt-5,
+        .soft-app-shell > .pt-4 {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell > section {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell .p-6 {
+            padding: 18px !important;
+        }
+        .soft-app-shell .p-5 {
+            padding: 16px !important;
+        }
+        .soft-app-shell .p-4 {
+            padding: 12px !important;
+        }
+        .soft-app-shell .p-3 {
+            padding: 10px !important;
+        }
+        .soft-app-shell .px-5 {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+        }
+        .soft-app-shell .py-6 {
+            padding-top: 16px !important;
+            padding-bottom: 16px !important;
+        }
+        .soft-app-shell .py-5 {
+            padding-top: 14px !important;
+            padding-bottom: 14px !important;
+        }
+        .soft-app-shell .py-4 {
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-8 {
+            margin-bottom: 18px !important;
+        }
+        .soft-app-shell .mb-6 {
+            margin-bottom: 14px !important;
+        }
+        .soft-app-shell .mb-5 {
+            margin-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-4 {
+            margin-bottom: 10px !important;
+        }
+        .soft-app-shell .mb-3 {
+            margin-bottom: 8px !important;
+        }
+        .soft-app-shell .mt-7,
+        .soft-app-shell .mt-6 {
+            margin-top: 16px !important;
+        }
+        .soft-app-shell .mt-5 {
+            margin-top: 14px !important;
+        }
+        .soft-app-shell .mt-4 {
+            margin-top: 10px !important;
+        }
+        .soft-app-shell .mt-3 {
+            margin-top: 8px !important;
+        }
+        .soft-app-shell .mt-2 {
+            margin-top: 5px !important;
+        }
+        .soft-app-shell .gap-4 {
+            gap: 12px !important;
+        }
+        .soft-app-shell .gap-3 {
+            gap: 10px !important;
+        }
+        .soft-app-shell .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 12px !important;
+        }
+        .soft-app-shell .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 9px !important;
+        }
+        .soft-app-shell .h-\[46px\] {
+            height: 42px !important;
+        }
+        .soft-ad {
+            width: 100%;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            color: #94a3b8;
+            overflow: hidden;
+        }
+        .soft-ad .adsbygoogle {
+            display: block;
+            width: 100%;
+            min-height: 350px;
+        }
+        .quiz-play-content {
+            padding-bottom: 16px;
+        }
+        .quiz-play-content .quiz-play-status {
+            margin-bottom: 10px !important;
+            padding: 0 6px;
+        }
+        .quiz-play-content .quiz-play-question {
+            margin: 0 6px 10px !important;
+            padding: 14px !important;
+        }
+        .quiz-play-content .quiz-play-options {
+            margin: 0 6px;
+        }
+        .quiz-play-content .quiz-play-score {
+            margin-top: 12px !important;
+        }
+        :where(a, button, input, select, textarea):focus {
+            outline: none !important;
+        }
+        :where(a, button, input, select, textarea):focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18) !important;
+        }
+    </style>
+    <script>
+        function openFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.remove('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = 'calc(50% - 215px)';
+        }
+
+        function closeFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.add('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = '-300px';
+        }
+    </script>
+</body>
+</html>

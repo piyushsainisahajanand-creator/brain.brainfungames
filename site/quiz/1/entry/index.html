@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Which Color Represents Your Hidden Genius? | Brain Fun Games</title>
+    <meta name="description" content="Play Which Color Represents Your Hidden Genius? on Brain Fun Games. Answer quick questions, test your knowledge, and compete to win 30 coins.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://brainfungames.com/quiz/1/entry/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Brain Fun Games">
+    <meta property="og:title" content="Which Color Represents Your Hidden Genius? | Brain Fun Games">
+    <meta property="og:description" content="Play Which Color Represents Your Hidden Genius? on Brain Fun Games. Answer quick questions, test your knowledge, and compete to win 30 coins.">
+    <meta property="og:url" content="https://brainfungames.com/quiz/1/entry/">
+    <meta property="og:image" content="/img/personality.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Which Color Represents Your Hidden Genius? | Brain Fun Games">
+    <meta name="twitter:description" content="Play Which Color Represents Your Hidden Genius? on Brain Fun Games. Answer quick questions, test your knowledge, and compete to win 30 coins.">
+    <meta name="twitter:image" content="/img/personality.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="/css/wowo.css">
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96">
+    
+    <script src="/js/config.js"></script>
+    <script src="/js/ads.js"></script>
+    <link rel="stylesheet" href="/css/app.css" />    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3425709319024255" data-ad-frequency-hint="30s" crossorigin="anonymous"></script>
+</head>
+<body class=" frontend-without-header  bg-slate-200 text-slate-900 antialiased" style="font-family: Montserrat, sans-serif; background-image: none !important;">
+        <div class="frontend-mobile-backdrop" aria-hidden="true"></div>
+        
+    <main>
+            <section class="mobile-app-shell soft-app-shell min-h-screen px-4 pb-8 text-slate-900">
+        <div class="mx-auto w-full max-w-[430px]">
+            <div class="flex h-[46px] items-center gap-3 border-b border-slate-200 px-1">
+                <a href="/home/" class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-base text-slate-700 shadow-sm hover:bg-teal-50 hover:text-teal-700"><i class="fas fa-arrow-left"></i></a>
+                <h1 class="text-base font-black">Personality</h1>
+            </div>
+
+            <div class="soft-ad mb-4 text-center">
+    <!-- Display_quiz -->
+    <div data-bfg-ad="bfg_quiz_start"></div>
+</div>
+
+            <section class="rounded-2xl bg-white p-5 text-slate-950 shadow-sm ring-1 ring-slate-200">
+                <div class="mb-5 flex items-center gap-4">
+                    <div class="flex h-[75px] w-[75px] items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-3">
+                        <img src="/img/personality.png" onerror="this.style.display='none'" class="h-full w-full object-contain" alt="">
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-black">Which Color Represents Your Hidden Genius?</h2>
+                        <div class="mt-2 flex items-center gap-2 text-sm font-black">
+                            <span>Play & Win:</span>
+                            <img src="/img/coin.png" class="h-5 w-5" alt="">
+                            <span>30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 text-sm font-bold text-slate-700">
+                    <div class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> 5 questions in this quiz</div>
+                    <div class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> Answer fast before the timer ends</div>
+                    <div class="flex items-center gap-3"><i class="fas fa-coins text-amber-500"></i> Entry Fee: 10 coins</div>
+                </div>
+
+                <button type="button" id="startQuizBtn" class="mt-6 w-full rounded-full bg-teal-600 px-6 py-3 text-sm font-black uppercase text-white shadow-sm hover:bg-teal-700">Play Quiz</button>
+            </section>
+
+            <ul class="mt-5 space-y-3 px-2 text-xs font-bold leading-relaxed text-slate-600">
+                <li>24x7 Quiz Madness: Jump into quizzes every hour.</li>
+                <li>Nail quiz questions with style and take away shiny coins.</li>
+                <li><a href="/quiz-rules/" class="text-teal-700 underline">Quiz Rules</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('startQuizBtn').addEventListener('click', async () => {
+            const fee = 10;
+            let balance = parseInt(localStorage.getItem('ubal') || "100") || 100;
+            if (balance < fee) {
+                balance += Math.max(100, fee);
+                localStorage.setItem('ubal', String(balance));
+            }
+
+            localStorage.setItem('ubal', String(balance - fee));
+
+            runQuizStartAd(() => {
+                window.location.href = "/quiz/1/play/";
+            });
+        });
+
+        function runQuizStartAd(done) {
+            window.bfgInterstitial('quiz_start_interstitial', done);
+        }
+    </script>
+    </main>
+    <style>
+        html,
+        body {
+            background: #e2e8f0 !important;
+            background-image: none !important;
+            min-height: 100%;
+            height: auto !important;
+        }
+        body::before,
+        body::after {
+            content: none !important;
+            display: none !important;
+        }
+        .frontend-mobile-backdrop {
+            position: fixed;
+            inset: 0 auto 0 50%;
+            z-index: 0;
+            width: min(430px, 100vw);
+            min-height: 100vh;
+            min-height: 100dvh;
+            transform: translateX(-50%);
+            pointer-events: none;
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+        }
+        body > header,
+        body > main {
+            position: relative;
+            z-index: 1;
+        }
+        .mobile-app-shell {
+            max-width: 430px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+        body.frontend-with-header > main {
+            min-height: calc(100vh - 46px);
+            min-height: calc(100dvh - 46px);
+        }
+        body.frontend-with-header > main > .mobile-app-shell {
+            min-height: calc(100vh - 46px) !important;
+            min-height: calc(100dvh - 46px) !important;
+        }
+        body.frontend-without-header > main,
+        body.frontend-without-header > main > .mobile-app-shell {
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+        }
+        .frontend-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 16px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #222;
+            text-decoration: none;
+        }
+        .frontend-sidebar-item:hover {
+            background: #eefaf5;
+            color: #0f766e;
+        }
+        .frontend-sidebar-item i {
+            width: 22px;
+            text-align: center;
+            color: #64748b;
+        }
+        .soft-app-shell {
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+            background-image:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%) !important;
+        }
+        /* Shared compact rhythm for the 430px frontend experience. */
+        .soft-app-shell.px-4,
+        .soft-app-shell > .px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell > section.px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell .mx-3 {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > div.mx-auto {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > :not(.soft-ad):not(.mx-auto),
+        .soft-app-shell > section > div > :not(.soft-ad):not(.fixed) {
+            margin-left: 6px;
+            margin-right: 6px;
+            max-width: calc(100% - 12px);
+            box-sizing: border-box;
+        }
+        .soft-app-shell.pb-10,
+        .soft-app-shell.pb-8 {
+            padding-bottom: 20px !important;
+        }
+        .soft-app-shell.pt-5,
+        .soft-app-shell.pt-4,
+        .soft-app-shell > .pt-5,
+        .soft-app-shell > .pt-4 {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell > section {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell .p-6 {
+            padding: 18px !important;
+        }
+        .soft-app-shell .p-5 {
+            padding: 16px !important;
+        }
+        .soft-app-shell .p-4 {
+            padding: 12px !important;
+        }
+        .soft-app-shell .p-3 {
+            padding: 10px !important;
+        }
+        .soft-app-shell .px-5 {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+        }
+        .soft-app-shell .py-6 {
+            padding-top: 16px !important;
+            padding-bottom: 16px !important;
+        }
+        .soft-app-shell .py-5 {
+            padding-top: 14px !important;
+            padding-bottom: 14px !important;
+        }
+        .soft-app-shell .py-4 {
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-8 {
+            margin-bottom: 18px !important;
+        }
+        .soft-app-shell .mb-6 {
+            margin-bottom: 14px !important;
+        }
+        .soft-app-shell .mb-5 {
+            margin-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-4 {
+            margin-bottom: 10px !important;
+        }
+        .soft-app-shell .mb-3 {
+            margin-bottom: 8px !important;
+        }
+        .soft-app-shell .mt-7,
+        .soft-app-shell .mt-6 {
+            margin-top: 16px !important;
+        }
+        .soft-app-shell .mt-5 {
+            margin-top: 14px !important;
+        }
+        .soft-app-shell .mt-4 {
+            margin-top: 10px !important;
+        }
+        .soft-app-shell .mt-3 {
+            margin-top: 8px !important;
+        }
+        .soft-app-shell .mt-2 {
+            margin-top: 5px !important;
+        }
+        .soft-app-shell .gap-4 {
+            gap: 12px !important;
+        }
+        .soft-app-shell .gap-3 {
+            gap: 10px !important;
+        }
+        .soft-app-shell .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 12px !important;
+        }
+        .soft-app-shell .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 9px !important;
+        }
+        .soft-app-shell .h-\[46px\] {
+            height: 42px !important;
+        }
+        .soft-ad {
+            width: 100%;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            color: #94a3b8;
+            overflow: hidden;
+        }
+        .soft-ad .adsbygoogle {
+            display: block;
+            width: 100%;
+            min-height: 350px;
+        }
+        .quiz-play-content {
+            padding-bottom: 16px;
+        }
+        .quiz-play-content .quiz-play-status {
+            margin-bottom: 10px !important;
+            padding: 0 6px;
+        }
+        .quiz-play-content .quiz-play-question {
+            margin: 0 6px 10px !important;
+            padding: 14px !important;
+        }
+        .quiz-play-content .quiz-play-options {
+            margin: 0 6px;
+        }
+        .quiz-play-content .quiz-play-score {
+            margin-top: 12px !important;
+        }
+        :where(a, button, input, select, textarea):focus {
+            outline: none !important;
+        }
+        :where(a, button, input, select, textarea):focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18) !important;
+        }
+    </style>
+    <script>
+        function openFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.remove('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = 'calc(50% - 215px)';
+        }
+
+        function closeFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.add('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = '-300px';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+<script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5KJZVDBV');
+</script>
+<!-- End Google Tag Manager -->    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Coins Ready | brainfungames</title>
+    <meta name="description" content="Your starter coins are ready. Continue to brainfungames and start playing quiz challenges.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://1009.brainquiz.brainfungames.com/coins-ready">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="brainfungames">
+    <meta property="og:title" content="Coins Ready | brainfungames">
+    <meta property="og:description" content="Your starter coins are ready. Continue to brainfungames and start playing quiz challenges.">
+    <meta property="og:url" content="https://1009.brainquiz.brainfungames.com/coins-ready">
+    <meta property="og:image" content="https://1009.brainquiz.brainfungames.com/img/img/featured_brainfungames.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Coins Ready | brainfungames">
+    <meta name="twitter:description" content="Your starter coins are ready. Continue to brainfungames and start playing quiz challenges.">
+    <meta name="twitter:image" content="https://1009.brainquiz.brainfungames.com/img/img/featured_brainfungames.jpg">
+    <meta name="csrf-token" content="9ZVtWwRH9atHinelV4Pg9XYuCPztR5DyeO7hInVk">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://1009.brainquiz.brainfungames.com/css/css/wowo.css">
+    <link rel="icon" type="image/png" href="https://1009.brainquiz.brainfungames.com/favicon/favicon-96x96.png" sizes="96x96">
+    <script async data-ad-frequency-hint="30s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" data-ad-client="ca-pub-7052726085589556" crossorigin="anonymous" type="text/javascript"></script>
+    <script>
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adBreak = window.adConfig = function (options) {
+            window.adsbygoogle.push(options);
+        };
+        window.brainfungamesAdsReady = false;
+
+        window.adConfig({
+            preloadAdBreaks: 'on',
+            sound: 'off',
+            onReady: function () {
+                window.brainfungamesAdsReady = true;
+            },
+        });
+
+        window.brainfungamesInterstitial = function (name, done) {
+            const complete = typeof done === 'function' ? done : function () {};
+
+            if (!window.brainfungamesAdsReady || typeof window.adBreak !== 'function') {
+                complete({ breakStatus: 'notReady' });
+                return;
+            }
+
+            let finished = false;
+            const finish = function (placementInfo) {
+                if (finished) return;
+                finished = true;
+                complete(placementInfo || { breakStatus: 'other' });
+            };
+
+            try {
+                window.adBreak({
+                    type: 'next',
+                    name: name,
+                    beforeAd: function () {},
+                    afterAd: function () {},
+                    adBreakDone: finish,
+                });
+            } catch (error) {
+                finish({ breakStatus: 'error' });
+            }
+        };
+
+        window.brainfungamesRewarded = function (name, callbacks) {
+            const handlers = callbacks || {};
+
+            if (!window.brainfungamesAdsReady || typeof window.adBreak !== 'function') {
+                handlers.unavailable?.({ breakStatus: 'notReady' });
+                return;
+            }
+
+            let settled = false;
+            const settle = function (type, placementInfo) {
+                if (settled) return;
+                settled = true;
+                handlers[type]?.(placementInfo || {});
+            };
+
+            try {
+                window.adBreak({
+                    type: 'reward',
+                    name: name,
+                    beforeReward: function (showAdFn) {
+                        showAdFn();
+                    },
+                    adViewed: function () {
+                        settle('viewed', { breakStatus: 'viewed' });
+                    },
+                    adDismissed: function () {
+                        settle('dismissed', { breakStatus: 'dismissed' });
+                    },
+                    afterAd: function () {},
+                    adBreakDone: function (placementInfo) {
+                        if (!settled) settle('unavailable', placementInfo);
+                    },
+                });
+            } catch (error) {
+                settle('unavailable', { breakStatus: 'error' });
+            }
+        };
+
+        window.brainfungamesFetch = async function (url, options) {
+            const requestOptions = { credentials: 'same-origin', ...(options || {}) };
+            const headers = new Headers(requestOptions.headers || {});
+            const tokenMeta = document.querySelector('meta[name="csrf-token"]');
+
+            const applyCsrfToken = function (token) {
+                if (!token) return;
+
+                headers.set('X-CSRF-TOKEN', token);
+                headers.set('X-Requested-With', 'XMLHttpRequest');
+
+                if (requestOptions.body && String(headers.get('Content-Type') || '').includes('application/json')) {
+                    try {
+                        const payload = JSON.parse(requestOptions.body || '{}');
+                        payload._token = token;
+                        requestOptions.body = JSON.stringify(payload);
+                    } catch (error) {}
+                }
+            };
+
+            applyCsrfToken(tokenMeta?.content);
+            requestOptions.headers = headers;
+
+            let response = await fetch(url, requestOptions);
+            if (response.status !== 419) return response;
+
+            const tokenResponse = await fetch('https:\/\/1009.brainquiz.brainfungames.com\/csrf-token', {
+                credentials: 'same-origin',
+                cache: 'no-store',
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            });
+
+            if (!tokenResponse.ok) return response;
+
+            const data = await tokenResponse.json();
+            if (!data.token) return response;
+
+            tokenMeta?.setAttribute('content', data.token);
+            applyCsrfToken(data.token);
+
+            return fetch(url, requestOptions);
+        };
+    </script>
+    <link rel="preload" as="style" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CBzqT1S6.css" /><link rel="modulepreload" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CkRrTZh0.js" /><link rel="stylesheet" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CBzqT1S6.css" /><script type="module" src="https://1009.brainquiz.brainfungames.com/build/assets/app-CkRrTZh0.js"></script></head>
+<body class=" frontend-without-header  bg-slate-200 text-slate-900 antialiased" style="font-family: Montserrat, sans-serif; background-image: none !important;">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KJZVDBV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->    <div class="frontend-mobile-backdrop" aria-hidden="true"></div>
+        
+    <main>
+        <div class="mobile-app-shell soft-app-shell min-h-screen" style="min-height: 100vh !important; min-height: 100dvh !important;">
+    <section class="mx-auto flex min-h-screen w-full max-w-[430px] flex-col px-4 py-6" style="min-height: 100vh !important; min-height: 100dvh !important;">
+        <div class="soft-ad mb-6 text-center">
+    <!-- Display_quiz -->
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:300px;height:250px"
+         data-ad-client="ca-pub-7052726085589556"
+         data-ad-slot="6153524542"></ins>
+    <script>
+        try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (error) {
+            console.warn('Display ad could not be requested.', error);
+        }
+    </script>
+</div>
+
+        <div class="mb-6 rounded-[20px_40px_10px_40px] bg-white p-6 text-slate-800 shadow-sm ring-1 ring-slate-200">
+            <h1 class="mb-4 text-xl font-black text-teal-700">Not Bad!</h1>
+            <div class="mb-5 flex items-center gap-4">
+                <img src="https://1009.brainquiz.brainfungames.com/img/img/coin1.png" class="h-16 w-16 shrink-0 object-contain drop-shadow-sm" alt="Coins">
+                <p class="text-base font-black leading-snug">Your <span id="coinsText" class="text-amber-600">100 coins</span><br>are now ready</p>
+            </div>
+            <a href="https://1009.brainquiz.brainfungames.com/home" class="inline-flex rounded-full bg-teal-600 px-8 py-3 text-sm font-black text-white shadow-sm">Let's Start!</a>
+            <p class="mt-4 text-xs font-semibold leading-relaxed text-slate-500">Play standard quizzes to test your knowledge and to continue earning more coins.</p>
+        </div>
+
+        <section class="w-full border-y border-slate-200 py-5">
+            <h2 class="text-base font-black text-slate-900">Ready to play?</h2>
+            <p class="mt-1 text-xs font-semibold leading-relaxed text-slate-600">Every quiz is a quick challenge designed to test what you know and help you discover something new.</p>
+
+            <div class="mt-5 space-y-4">
+                <div class="flex gap-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700"><i class="fas fa-compass"></i></span>
+                    <div>
+                        <h3 class="text-sm font-black text-slate-900">Choose your challenge</h3>
+                        <p class="mt-1 text-[11px] font-semibold leading-relaxed text-slate-600">Browse active categories and select a quiz that matches your interests.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700"><i class="fas fa-bolt"></i></span>
+                    <div>
+                        <h3 class="text-sm font-black text-slate-900">Think fast and score</h3>
+                        <p class="mt-1 text-[11px] font-semibold leading-relaxed text-slate-600">Select one answer for each question. Correct answers and streaks help improve your result.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><i class="fas fa-trophy"></i></span>
+                    <div>
+                        <h3 class="text-sm font-black text-slate-900">Finish and earn</h3>
+                        <p class="mt-1 text-[11px] font-semibold leading-relaxed text-slate-600">Complete the challenge to see your score and collect any reward coins you earned.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="w-full py-5">
+            <h2 class="text-base font-black text-slate-900">Your coins in the game</h2>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+                <div class="rounded-lg bg-white p-4 shadow-sm ring-1 ring-slate-200">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-100" aria-hidden="true">
+                        <i class="fas fa-ticket-alt text-base" style="color: #0f766e !important;"></i>
+                    </span>
+                    <h3 class="mt-2 text-xs font-black text-slate-900">Quiz entry</h3>
+                    <p class="mt-1 text-[10px] font-semibold leading-relaxed text-slate-600">Some challenges use coins as an entry fee.</p>
+                </div>
+                <div class="rounded-lg bg-white p-4 shadow-sm ring-1 ring-slate-200">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-amber-100" aria-hidden="true">
+                        <img src="https://1009.brainquiz.brainfungames.com/img/img/coin1.png" class="h-6 w-6 object-contain" alt="">
+                    </span>
+                    <h3 class="mt-2 text-xs font-black text-slate-900">Reward balance</h3>
+                    <p class="mt-1 text-[10px] font-semibold leading-relaxed text-slate-600">Successful play can add more coins to your balance.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-2 w-full rounded-lg bg-teal-50 p-4 ring-1 ring-teal-100">
+            <div class="flex gap-3">
+                <i class="fas fa-lightbulb mt-0.5 text-amber-500"></i>
+                <div>
+                    <h2 class="text-xs font-black text-teal-900">Quick playing tip</h2>
+                    <p class="mt-1 text-[11px] font-semibold leading-relaxed text-teal-800">Read every option before answering. Accuracy matters as much as speed.</p>
+                </div>
+            </div>
+        </section>
+    </section>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const coins = localStorage.getItem('ubal') || '100';
+    document.getElementById('coinsText').textContent = coins + ' coins';
+});
+</script>
+    </main>
+    <style>
+        html,
+        body {
+            background: #e2e8f0 !important;
+            background-image: none !important;
+            min-height: 100%;
+            height: auto !important;
+        }
+        body::before,
+        body::after {
+            content: none !important;
+            display: none !important;
+        }
+        .frontend-mobile-backdrop {
+            position: fixed;
+            inset: 0 auto 0 50%;
+            z-index: 0;
+            width: min(430px, 100vw);
+            min-height: 100vh;
+            min-height: 100dvh;
+            transform: translateX(-50%);
+            pointer-events: none;
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+        }
+        body > header,
+        body > main {
+            position: relative;
+            z-index: 1;
+        }
+        .mobile-app-shell {
+            max-width: 430px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+        body.frontend-with-header > main {
+            min-height: calc(100vh - 46px);
+            min-height: calc(100dvh - 46px);
+        }
+        body.frontend-with-header > main > .mobile-app-shell {
+            min-height: calc(100vh - 46px) !important;
+            min-height: calc(100dvh - 46px) !important;
+        }
+        body.frontend-without-header > main,
+        body.frontend-without-header > main > .mobile-app-shell {
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+        }
+        .frontend-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 16px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #222;
+            text-decoration: none;
+        }
+        .frontend-sidebar-item:hover {
+            background: #eefaf5;
+            color: #0f766e;
+        }
+        .frontend-sidebar-item i {
+            width: 22px;
+            text-align: center;
+            color: #64748b;
+        }
+        .soft-app-shell {
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+            background-image:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%) !important;
+        }
+        /* Shared compact rhythm for the 430px frontend experience. */
+        .soft-app-shell.px-4,
+        .soft-app-shell > .px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell > section.px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell .mx-3 {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > div.mx-auto {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > :not(.soft-ad):not(.mx-auto),
+        .soft-app-shell > section > div > :not(.soft-ad):not(.fixed) {
+            margin-left: 6px;
+            margin-right: 6px;
+            max-width: calc(100% - 12px);
+            box-sizing: border-box;
+        }
+        .soft-app-shell.pb-10,
+        .soft-app-shell.pb-8 {
+            padding-bottom: 20px !important;
+        }
+        .soft-app-shell.pt-5,
+        .soft-app-shell.pt-4,
+        .soft-app-shell > .pt-5,
+        .soft-app-shell > .pt-4 {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell > section {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell .p-6 {
+            padding: 18px !important;
+        }
+        .soft-app-shell .p-5 {
+            padding: 16px !important;
+        }
+        .soft-app-shell .p-4 {
+            padding: 12px !important;
+        }
+        .soft-app-shell .p-3 {
+            padding: 10px !important;
+        }
+        .soft-app-shell .px-5 {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+        }
+        .soft-app-shell .py-6 {
+            padding-top: 16px !important;
+            padding-bottom: 16px !important;
+        }
+        .soft-app-shell .py-5 {
+            padding-top: 14px !important;
+            padding-bottom: 14px !important;
+        }
+        .soft-app-shell .py-4 {
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-8 {
+            margin-bottom: 18px !important;
+        }
+        .soft-app-shell .mb-6 {
+            margin-bottom: 14px !important;
+        }
+        .soft-app-shell .mb-5 {
+            margin-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-4 {
+            margin-bottom: 10px !important;
+        }
+        .soft-app-shell .mb-3 {
+            margin-bottom: 8px !important;
+        }
+        .soft-app-shell .mt-7,
+        .soft-app-shell .mt-6 {
+            margin-top: 16px !important;
+        }
+        .soft-app-shell .mt-5 {
+            margin-top: 14px !important;
+        }
+        .soft-app-shell .mt-4 {
+            margin-top: 10px !important;
+        }
+        .soft-app-shell .mt-3 {
+            margin-top: 8px !important;
+        }
+        .soft-app-shell .mt-2 {
+            margin-top: 5px !important;
+        }
+        .soft-app-shell .gap-4 {
+            gap: 12px !important;
+        }
+        .soft-app-shell .gap-3 {
+            gap: 10px !important;
+        }
+        .soft-app-shell .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 12px !important;
+        }
+        .soft-app-shell .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 9px !important;
+        }
+        .soft-app-shell .h-\[46px\] {
+            height: 42px !important;
+        }
+        .soft-ad {
+            width: 100%;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            color: #94a3b8;
+            overflow: hidden;
+        }
+        .soft-ad .adsbygoogle {
+            display: block;
+            width: 100%;
+            min-height: 350px;
+        }
+        .quiz-play-content {
+            padding-bottom: 16px;
+        }
+        .quiz-play-content .quiz-play-status {
+            margin-bottom: 10px !important;
+            padding: 0 6px;
+        }
+        .quiz-play-content .quiz-play-question {
+            margin: 0 6px 10px !important;
+            padding: 14px !important;
+        }
+        .quiz-play-content .quiz-play-options {
+            margin: 0 6px;
+        }
+        .quiz-play-content .quiz-play-score {
+            margin-top: 12px !important;
+        }
+        :where(a, button, input, select, textarea):focus {
+            outline: none !important;
+        }
+        :where(a, button, input, select, textarea):focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18) !important;
+        }
+    </style>
+    <script>
+        function openFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.remove('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = 'calc(50% - 215px)';
+        }
+
+        function closeFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.add('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = '-300px';
+        }
+    </script>
+</body>
+</html>

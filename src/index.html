@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+<script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5KJZVDBV');
+</script>
+<!-- End Google Tag Manager -->    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Start Your Quiz Challenge | brainfungames</title>
+    <meta name="description" content="Answer two quick questions, earn starter coins, and unlock fun quiz challenges on brainfungames in less than 30 seconds.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://1009.brainquiz.brainfungames.com">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="brainfungames">
+    <meta property="og:title" content="Start Your Quiz Challenge | brainfungames">
+    <meta property="og:description" content="Answer two quick questions, earn starter coins, and unlock fun quiz challenges on brainfungames in less than 30 seconds.">
+    <meta property="og:url" content="https://1009.brainquiz.brainfungames.com">
+    <meta property="og:image" content="https://1009.brainquiz.brainfungames.com/img/img/featured_brainfungames.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Start Your Quiz Challenge | brainfungames">
+    <meta name="twitter:description" content="Answer two quick questions, earn starter coins, and unlock fun quiz challenges on brainfungames in less than 30 seconds.">
+    <meta name="twitter:image" content="https://1009.brainquiz.brainfungames.com/img/img/featured_brainfungames.jpg">
+    <meta name="csrf-token" content="TstgYfkoaLwTIUzz7jAgBHhS9LcZAVRbh1qm4reP">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://1009.brainquiz.brainfungames.com/css/css/wowo.css">
+    <link rel="icon" type="image/png" href="https://1009.brainquiz.brainfungames.com/favicon/favicon-96x96.png" sizes="96x96">
+    <script async data-ad-frequency-hint="30s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" data-ad-client="ca-pub-7052726085589556" crossorigin="anonymous" type="text/javascript"></script>
+    <script>
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adBreak = window.adConfig = function (options) {
+            window.adsbygoogle.push(options);
+        };
+        window.brainfungamesAdsReady = false;
+
+        window.adConfig({
+            preloadAdBreaks: 'on',
+            sound: 'off',
+            onReady: function () {
+                window.brainfungamesAdsReady = true;
+            },
+        });
+
+        window.brainfungamesInterstitial = function (name, done) {
+            const complete = typeof done === 'function' ? done : function () {};
+
+            if (!window.brainfungamesAdsReady || typeof window.adBreak !== 'function') {
+                complete({ breakStatus: 'notReady' });
+                return;
+            }
+
+            let finished = false;
+            const finish = function (placementInfo) {
+                if (finished) return;
+                finished = true;
+                complete(placementInfo || { breakStatus: 'other' });
+            };
+
+            try {
+                window.adBreak({
+                    type: 'next',
+                    name: name,
+                    beforeAd: function () {},
+                    afterAd: function () {},
+                    adBreakDone: finish,
+                });
+            } catch (error) {
+                finish({ breakStatus: 'error' });
+            }
+        };
+
+        window.brainfungamesRewarded = function (name, callbacks) {
+            const handlers = callbacks || {};
+
+            if (!window.brainfungamesAdsReady || typeof window.adBreak !== 'function') {
+                handlers.unavailable?.({ breakStatus: 'notReady' });
+                return;
+            }
+
+            let settled = false;
+            const settle = function (type, placementInfo) {
+                if (settled) return;
+                settled = true;
+                handlers[type]?.(placementInfo || {});
+            };
+
+            try {
+                window.adBreak({
+                    type: 'reward',
+                    name: name,
+                    beforeReward: function (showAdFn) {
+                        showAdFn();
+                    },
+                    adViewed: function () {
+                        settle('viewed', { breakStatus: 'viewed' });
+                    },
+                    adDismissed: function () {
+                        settle('dismissed', { breakStatus: 'dismissed' });
+                    },
+                    afterAd: function () {},
+                    adBreakDone: function (placementInfo) {
+                        if (!settled) settle('unavailable', placementInfo);
+                    },
+                });
+            } catch (error) {
+                settle('unavailable', { breakStatus: 'error' });
+            }
+        };
+
+        window.brainfungamesFetch = async function (url, options) {
+            const requestOptions = { credentials: 'same-origin', ...(options || {}) };
+            const headers = new Headers(requestOptions.headers || {});
+            const tokenMeta = document.querySelector('meta[name="csrf-token"]');
+
+            const applyCsrfToken = function (token) {
+                if (!token) return;
+
+                headers.set('X-CSRF-TOKEN', token);
+                headers.set('X-Requested-With', 'XMLHttpRequest');
+
+                if (requestOptions.body && String(headers.get('Content-Type') || '').includes('application/json')) {
+                    try {
+                        const payload = JSON.parse(requestOptions.body || '{}');
+                        payload._token = token;
+                        requestOptions.body = JSON.stringify(payload);
+                    } catch (error) {}
+                }
+            };
+
+            applyCsrfToken(tokenMeta?.content);
+            requestOptions.headers = headers;
+
+            let response = await fetch(url, requestOptions);
+            if (response.status !== 419) return response;
+
+            const tokenResponse = await fetch('https:\/\/1009.brainquiz.brainfungames.com\/csrf-token', {
+                credentials: 'same-origin',
+                cache: 'no-store',
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            });
+
+            if (!tokenResponse.ok) return response;
+
+            const data = await tokenResponse.json();
+            if (!data.token) return response;
+
+            tokenMeta?.setAttribute('content', data.token);
+            applyCsrfToken(data.token);
+
+            return fetch(url, requestOptions);
+        };
+    </script>
+    <link rel="preload" as="style" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CBzqT1S6.css" /><link rel="modulepreload" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CkRrTZh0.js" /><link rel="stylesheet" href="https://1009.brainquiz.brainfungames.com/build/assets/app-CBzqT1S6.css" /><script type="module" src="https://1009.brainquiz.brainfungames.com/build/assets/app-CkRrTZh0.js"></script></head>
+<body class=" frontend-without-header  bg-slate-200 text-slate-900 antialiased" style="font-family: Montserrat, sans-serif; background-image: none !important;">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KJZVDBV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->    <div class="frontend-mobile-backdrop" aria-hidden="true"></div>
+        
+    <main>
+        
+<main class="mobile-app-shell soft-app-shell min-h-screen" style="min-height: 100vh !important;">
+    <section class="mx-auto flex w-full max-w-[430px] flex-col px-0 pb-24 pt-4">
+        <div class="soft-ad mb-6 text-center">
+    <!-- Display_quiz -->
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:300px;height:250px"
+         data-ad-client="ca-pub-7052726085589556"
+         data-ad-slot="6153524542"></ins>
+    <script>
+        try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (error) {
+            console.warn('Display ad could not be requested.', error);
+        }
+    </script>
+</div>
+    <div class="mx-3">
+        <hgroup id="introHeading" class="mb-4">
+            <h1 class="text-[21px] font-black leading-tight text-slate-950">Let's get started,</h1>
+            <p class="text-[13px] font-bold text-slate-600">answer 2 simple questions to get <span class="text-amber-600">300 coins</span> now:</p>
+        </hgroup>
+
+        <div id="introQuestions" class="space-y-4">
+                                            <div class="intro-question-box " data-position="1" data-answer="A">
+                    <h2 class="mb-3 text-[17px] font-black leading-snug text-slate-900">
+                        <span class="text-amber-600">1/2 - </span>What is the chemical symbol for Gold?
+                    </h2>
+                    <div class="space-y-3">
+                                                    <button type="button" data-option="A" class="intro-option flex min-h-[50px] w-full items-center rounded-xl border border-slate-200 bg-white px-2 text-left text-base font-black text-slate-800 shadow-sm transition hover:border-teal-300 hover:bg-teal-50">
+                                AU
+                            </button>
+                                                    <button type="button" data-option="B" class="intro-option flex min-h-[50px] w-full items-center rounded-xl border border-slate-200 bg-white px-2 text-left text-base font-black text-slate-800 shadow-sm transition hover:border-teal-300 hover:bg-teal-50">
+                                AG
+                            </button>
+                                                    <button type="button" data-option="C" class="intro-option flex min-h-[50px] w-full items-center rounded-xl border border-slate-200 bg-white px-2 text-left text-base font-black text-slate-800 shadow-sm transition hover:border-teal-300 hover:bg-teal-50">
+                                FE
+                            </button>
+                                            </div>
+                </div>
+                                            <div class="intro-question-box hidden" data-position="2" data-answer="B">
+                    <h2 class="mb-3 text-[17px] font-black leading-snug text-slate-900">
+                        <span class="text-amber-600">2/2 - </span>Who wrote &quot;Romeo and Juliet&quot;?
+                    </h2>
+                    <div class="space-y-3">
+                                                    <button type="button" data-option="A" class="intro-option flex min-h-[50px] w-full items-center rounded-xl border border-slate-200 bg-white px-2 text-left text-base font-black text-slate-800 shadow-sm transition hover:border-teal-300 hover:bg-teal-50">
+                                CHARLES DICKENS
+                            </button>
+                                                    <button type="button" data-option="B" class="intro-option flex min-h-[50px] w-full items-center rounded-xl border border-slate-200 bg-white px-2 text-left text-base font-black text-slate-800 shadow-sm transition hover:border-teal-300 hover:bg-teal-50">
+                                WILLIAM SHAKESPEARE
+                            </button>
+                                                    <button type="button" data-option="C" class="intro-option flex min-h-[50px] w-full items-center rounded-xl border border-slate-200 bg-white px-2 text-left text-base font-black text-slate-800 shadow-sm transition hover:border-teal-300 hover:bg-teal-50">
+                                MARK TWAIN
+                            </button>
+                                            </div>
+                </div>
+                    </div>
+
+        <div id="introExtra" class="mt-7">
+            <!-- <div class="mb-3 text-right text-[12px] font-semibold text-slate-600">Existing user? <a href="https://1009.brainquiz.brainfungames.com/login" class="font-black text-teal-700 underline decoration-dashed">Login</a></div> -->
+            <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h3 class="text-sm font-black text-slate-900">Test your knowledge!</h3>
+                    <div class="text-lg font-black text-slate-900">Just<span class="text-teal-700">Woow</span></div>
+                </div>
+                <ul class="space-y-3 text-[12px] font-semibold leading-relaxed text-slate-600">
+                    <li class="flex gap-3"><i class="fas fa-layer-group mt-0.5 w-4 text-center text-teal-600"></i><span>Explore quizzes from general knowledge, science, sports, technology, entertainment and more.</span></li>
+                    <li class="flex gap-3"><i class="fas fa-stopwatch mt-0.5 w-4 text-center text-amber-500"></i><span>Answer before the timer ends and build a streak with consecutive correct answers.</span></li>
+                    <li class="flex gap-3"><i class="fas fa-coins mt-0.5 w-4 text-center text-amber-500"></i><span>Use coins to enter selected quizzes and collect reward coins after a strong score.</span></li>
+                    <li class="flex gap-3"><i class="fas fa-trophy mt-0.5 w-4 text-center text-teal-600"></i><span>Challenge yourself, improve your knowledge and aim for a place among recent winners.</span></li>
+                </ul>
+            </div>
+
+            <section class="mt-4 border-y border-slate-200 py-4">
+                <h3 class="text-sm font-black text-slate-900">How a quiz works</h3>
+                <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+                    <div>
+                        <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-teal-100 text-sm font-black text-teal-700">1</span>
+                        <p class="mt-2 text-[10px] font-bold leading-snug text-slate-600">Pick a category</p>
+                    </div>
+                    <div>
+                        <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-amber-100 text-sm font-black text-amber-700">2</span>
+                        <p class="mt-2 text-[10px] font-bold leading-snug text-slate-600">Answer quickly</p>
+                    </div>
+                    <div>
+                        <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-sm font-black text-emerald-700">3</span>
+                        <p class="mt-2 text-[10px] font-bold leading-snug text-slate-600">Collect rewards</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="mt-4">
+                <p class="mb-3 text-[11px] font-black uppercase text-slate-500">Popular quiz topics</p>
+                <div class="flex flex-wrap gap-2">
+                                            <span class="rounded-full bg-white px-3 py-2 text-[10px] font-bold text-slate-700 shadow-sm ring-1 ring-slate-200">General Knowledge</span>
+                                            <span class="rounded-full bg-white px-3 py-2 text-[10px] font-bold text-slate-700 shadow-sm ring-1 ring-slate-200">Sports</span>
+                                            <span class="rounded-full bg-white px-3 py-2 text-[10px] font-bold text-slate-700 shadow-sm ring-1 ring-slate-200">Science</span>
+                                            <span class="rounded-full bg-white px-3 py-2 text-[10px] font-bold text-slate-700 shadow-sm ring-1 ring-slate-200">Technology</span>
+                                            <span class="rounded-full bg-white px-3 py-2 text-[10px] font-bold text-slate-700 shadow-sm ring-1 ring-slate-200">Entertainment</span>
+                                    </div>
+            </div>
+        </div>
+
+        <div id="legalStrip" class="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2 bg-white px-5 py-3 text-center text-[11px] font-semibold text-slate-500 shadow-[0_-8px_24px_rgba(15,23,42,0.08)]">
+            By proceeding, you agree to our <span class="font-black text-teal-700 underline">Terms of Use</span>, <span class="font-black text-teal-700 underline">Privacy Policy</span> & <span class="font-black text-teal-700 underline">Cookie Policy</span>
+        </div>
+        </div>
+    </section>
+
+    <div id="answerPopup" class="reward-popup-overlay fixed inset-0 z-50 hidden items-center justify-center">
+        <div class="reward-popup-card">
+            <div id="popupStatus" class="reward-popup-status">
+                    <i class="fas fa-check-circle"></i>
+                    Correct answer
+            </div>
+            <img src="https://1009.brainquiz.brainfungames.com/img/img/treasure_chest.png" class="reward-popup-chest" alt="">
+
+            <h3 id="popupTitle" class="reward-popup-title">Hurray!</h3>
+            <p id="popupText" class="reward-popup-answer">That was the correct answer.</p>
+
+            <div id="popupReward" class="reward-popup-value">
+                <strong>100 coins</strong> ready to claim
+            </div>
+
+            <p id="popupHint" class="reward-popup-hint">Claim your reward and continue to the next question.</p>
+
+            <button id="popupContinue" type="button" class="reward-popup-action">
+                <img src="https://1009.brainquiz.brainfungames.com/img/img/coin1.png" alt="">
+                <span id="popupActionText">Claim</span>
+            </button>
+            <button id="popupClose" type="button" class="reward-popup-close">Close</button>
+        </div>
+    </div>
+</main>
+
+<style>
+    .reward-popup-overlay {
+        padding: 16px !important;
+        background: rgba(15, 23, 42, 0.58);
+        backdrop-filter: blur(3px);
+    }
+    .reward-popup-card {
+        width: min(318px, calc(100vw - 32px));
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        border: 1px solid #ccfbf1;
+        border-radius: 18px 34px 18px 34px;
+        background:
+            linear-gradient(180deg, #ecfdf9 0, #f8fffd 138px, #ffffff 138px);
+        padding: 16px 20px 18px;
+        color: #0f172a;
+        text-align: center;
+        box-shadow: 0 24px 70px rgba(15, 118, 110, 0.24);
+    }
+    .reward-popup-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        background: #ffffff;
+        padding: 6px 11px;
+        color: #0f766e;
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+        box-shadow: 0 4px 14px rgba(15, 118, 110, 0.1);
+        border: 1px solid #ccfbf1;
+    }
+    .reward-popup-status.is-warning {
+        background: #fffbeb;
+        border-color: #fde68a;
+        color: #b45309;
+    }
+    .reward-popup-chest {
+        display: block;
+        width: 116px;
+        height: 104px;
+        margin: 6px auto 0;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 12px rgba(180, 83, 9, 0.18));
+    }
+    .reward-popup-title {
+        margin: 4px 0 0;
+        color: #0f766e;
+        font-size: 27px;
+        font-weight: 900;
+        line-height: 1;
+    }
+    .reward-popup-answer {
+        margin: 7px 0 0;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 800;
+    }
+    .reward-popup-value {
+        margin-top: 16px;
+        border: 1px solid #fde68a;
+        border-radius: 12px 22px 12px 22px;
+        background: #fffbeb;
+        padding: 12px;
+        color: #0f172a;
+        font-size: 19px;
+        font-weight: 900;
+    }
+    .reward-popup-value strong {
+        color: #d97706;
+    }
+    .reward-popup-hint {
+        max-width: 240px;
+        margin: 8px auto 0;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+    .reward-popup-action {
+        display: flex;
+        width: 100%;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 18px;
+        border: 0;
+        border-radius: 999px;
+        background: #0d9488;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 900;
+        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), 0 8px 20px rgba(13, 148, 136, 0.3);
+    }
+    .reward-popup-action img {
+        width: 23px;
+        height: 23px;
+        object-fit: contain;
+    }
+    .reward-popup-close {
+        margin-top: 12px;
+        border: 0;
+        background: transparent;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    let balance = Number(localStorage.getItem('ubal') || 100);
+    const popup = document.getElementById('answerPopup');
+    const popupTitle = document.getElementById('popupTitle');
+    const popupText = document.getElementById('popupText');
+    const popupStatus = document.getElementById('popupStatus');
+    const popupReward = document.getElementById('popupReward');
+    const popupHint = document.getElementById('popupHint');
+    const popupActionText = document.getElementById('popupActionText');
+    let rewardAdRunning = false;
+
+    function addIntroCoins(amount) {
+        balance += amount;
+        localStorage.setItem('ubal', String(balance));
+    }
+
+    function showQuestionTwo() {
+        popup.classList.add('hidden');
+        popup.classList.remove('flex');
+        document.querySelector('[data-position="1"]')?.classList.add('hidden');
+        document.querySelector('[data-position="2"]')?.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.intro-option').forEach((button) => {
+        button.addEventListener('click', () => {
+            const box = button.closest('.intro-question-box');
+            if (box.dataset.locked === '1') return;
+            box.dataset.locked = '1';
+
+            const isCorrect = button.dataset.option === box.dataset.answer;
+            if (isCorrect) {
+                button.classList.add('!border-emerald-400', '!bg-emerald-100', '!text-emerald-900');
+            } else {
+                button.classList.add('!border-rose-400', '!bg-rose-100', '!text-rose-900');
+                box.querySelector(`[data-option="${box.dataset.answer}"]`)?.classList.add('!border-emerald-400', '!bg-emerald-100', '!text-emerald-900');
+            }
+
+            if (box.dataset.position === '1') {
+                popupTitle.textContent = isCorrect ? 'Hurray!' : 'Keep Going!';
+                popupText.textContent = isCorrect ? 'That was the correct answer.' : 'That answer was not correct, but the next one can still earn you coins.';
+                popupStatus.innerHTML = isCorrect
+                    ? '<i class="fas fa-check-circle"></i> Correct answer'
+                    : '<i class="fas fa-redo-alt"></i> One more chance';
+                popupStatus.classList.toggle('is-warning', !isCorrect);
+                popupReward.classList.toggle('hidden', !isCorrect);
+                popupHint.textContent = isCorrect
+                    ? 'Claim your reward and continue to the next question.'
+                    : 'Continue to question two and finish the welcome challenge.';
+                popupActionText.textContent = 'Claim';
+                setTimeout(() => {
+                    popup.classList.remove('hidden');
+                    popup.classList.add('flex');
+                }, 450);
+            } else {
+                if (isCorrect) addIntroCoins(100);
+                setTimeout(() => window.location.href = 'https:\/\/1009.brainquiz.brainfungames.com\/coins-ready', 700);
+            }
+        });
+    });
+
+    document.getElementById('popupContinue')?.addEventListener('click', () => {
+        if (rewardAdRunning) return;
+        rewardAdRunning = true;
+
+        const claimAndContinue = function () {
+            if (!rewardAdRunning) return;
+            rewardAdRunning = false;
+            addIntroCoins(100);
+            showQuestionTwo();
+        };
+
+        window.brainfungamesRewarded('intro_first_answer_reward', {
+            viewed: claimAndContinue,
+            dismissed: claimAndContinue,
+            unavailable: claimAndContinue,
+        });
+    });
+    document.getElementById('popupClose')?.addEventListener('click', showQuestionTwo);
+});
+</script>
+    </main>
+    <style>
+        html,
+        body {
+            background: #e2e8f0 !important;
+            background-image: none !important;
+            min-height: 100%;
+            height: auto !important;
+        }
+        body::before,
+        body::after {
+            content: none !important;
+            display: none !important;
+        }
+        .frontend-mobile-backdrop {
+            position: fixed;
+            inset: 0 auto 0 50%;
+            z-index: 0;
+            width: min(430px, 100vw);
+            min-height: 100vh;
+            min-height: 100dvh;
+            transform: translateX(-50%);
+            pointer-events: none;
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+        }
+        body > header,
+        body > main {
+            position: relative;
+            z-index: 1;
+        }
+        .mobile-app-shell {
+            max-width: 430px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+        body.frontend-with-header > main {
+            min-height: calc(100vh - 46px);
+            min-height: calc(100dvh - 46px);
+        }
+        body.frontend-with-header > main > .mobile-app-shell {
+            min-height: calc(100vh - 46px) !important;
+            min-height: calc(100dvh - 46px) !important;
+        }
+        body.frontend-without-header > main,
+        body.frontend-without-header > main > .mobile-app-shell {
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+        }
+        .frontend-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 16px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #222;
+            text-decoration: none;
+        }
+        .frontend-sidebar-item:hover {
+            background: #eefaf5;
+            color: #0f766e;
+        }
+        .frontend-sidebar-item i {
+            width: 22px;
+            text-align: center;
+            color: #64748b;
+        }
+        .soft-app-shell {
+            background:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%),
+                #f5f8f6;
+            background-image:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.12), transparent 30%) !important;
+        }
+        /* Shared compact rhythm for the 430px frontend experience. */
+        .soft-app-shell.px-4,
+        .soft-app-shell > .px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell > section.px-4 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .soft-app-shell .mx-3 {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > div.mx-auto {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .soft-app-shell > section > :not(.soft-ad):not(.mx-auto),
+        .soft-app-shell > section > div > :not(.soft-ad):not(.fixed) {
+            margin-left: 6px;
+            margin-right: 6px;
+            max-width: calc(100% - 12px);
+            box-sizing: border-box;
+        }
+        .soft-app-shell.pb-10,
+        .soft-app-shell.pb-8 {
+            padding-bottom: 20px !important;
+        }
+        .soft-app-shell.pt-5,
+        .soft-app-shell.pt-4,
+        .soft-app-shell > .pt-5,
+        .soft-app-shell > .pt-4 {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell > section {
+            padding-top: 0 !important;
+        }
+        .soft-app-shell .p-6 {
+            padding: 18px !important;
+        }
+        .soft-app-shell .p-5 {
+            padding: 16px !important;
+        }
+        .soft-app-shell .p-4 {
+            padding: 12px !important;
+        }
+        .soft-app-shell .p-3 {
+            padding: 10px !important;
+        }
+        .soft-app-shell .px-5 {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+        }
+        .soft-app-shell .py-6 {
+            padding-top: 16px !important;
+            padding-bottom: 16px !important;
+        }
+        .soft-app-shell .py-5 {
+            padding-top: 14px !important;
+            padding-bottom: 14px !important;
+        }
+        .soft-app-shell .py-4 {
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-8 {
+            margin-bottom: 18px !important;
+        }
+        .soft-app-shell .mb-6 {
+            margin-bottom: 14px !important;
+        }
+        .soft-app-shell .mb-5 {
+            margin-bottom: 12px !important;
+        }
+        .soft-app-shell .mb-4 {
+            margin-bottom: 10px !important;
+        }
+        .soft-app-shell .mb-3 {
+            margin-bottom: 8px !important;
+        }
+        .soft-app-shell .mt-7,
+        .soft-app-shell .mt-6 {
+            margin-top: 16px !important;
+        }
+        .soft-app-shell .mt-5 {
+            margin-top: 14px !important;
+        }
+        .soft-app-shell .mt-4 {
+            margin-top: 10px !important;
+        }
+        .soft-app-shell .mt-3 {
+            margin-top: 8px !important;
+        }
+        .soft-app-shell .mt-2 {
+            margin-top: 5px !important;
+        }
+        .soft-app-shell .gap-4 {
+            gap: 12px !important;
+        }
+        .soft-app-shell .gap-3 {
+            gap: 10px !important;
+        }
+        .soft-app-shell .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 12px !important;
+        }
+        .soft-app-shell .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 9px !important;
+        }
+        .soft-app-shell .h-\[46px\] {
+            height: 42px !important;
+        }
+        .soft-ad {
+            width: 100%;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            color: #94a3b8;
+            overflow: hidden;
+        }
+        .soft-ad .adsbygoogle {
+            display: block;
+            width: 100%;
+            min-height: 350px;
+        }
+        .quiz-play-content {
+            padding-bottom: 16px;
+        }
+        .quiz-play-content .quiz-play-status {
+            margin-bottom: 10px !important;
+            padding: 0 6px;
+        }
+        .quiz-play-content .quiz-play-question {
+            margin: 0 6px 10px !important;
+            padding: 14px !important;
+        }
+        .quiz-play-content .quiz-play-options {
+            margin: 0 6px;
+        }
+        .quiz-play-content .quiz-play-score {
+            margin-top: 12px !important;
+        }
+        :where(a, button, input, select, textarea):focus {
+            outline: none !important;
+        }
+        :where(a, button, input, select, textarea):focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18) !important;
+        }
+    </style>
+    <script>
+        function openFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.remove('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = 'calc(50% - 215px)';
+        }
+
+        function closeFrontendSidebar() {
+            document.getElementById('sidebarOverlay')?.classList.add('hidden');
+            const menu = document.getElementById('sidebarMenu');
+            if (menu) menu.style.left = '-300px';
+        }
+    </script>
+</body>
+</html>
